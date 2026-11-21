@@ -19,17 +19,28 @@ const q = (id: string, lesson_id: string, grade: 3 | 5, unit: string, skill: str
 
 const seed: DB = {
   lessons: [
-    { id: "g3-u1", grade: 3, subject: "English", unit: "Unit 1 - My Family", title: "Family members" },
-    { id: "g3-u2", grade: 3, subject: "English", unit: "Unit 2 - Colours & Toys", title: "Colours and toys" },
+    { id: "g3-u1-l1", grade: 3, subject: "English", unit: "Unit 1 - Welcome Back to English", title: "Lesson 1 - A new pupil" },
+    { id: "g3-u1-l2", grade: 3, subject: "English", unit: "Unit 1 - Welcome Back to English", title: "Lesson 2 - Days of the week" },
     { id: "g5-u2", grade: 5, subject: "English", unit: "Unit 2 - Daily Routines", title: "Present simple" },
     { id: "g5-u3", grade: 5, subject: "English", unit: "Unit 3 - Food", title: "Countable & uncountable" },
   ],
   questions: [
-    q("q1", "g3-u1", 3, "Unit 1 - My Family", "Vocabulary", "My father's brother is my ______.", ["sister", "uncle", "mother", "teacher"], 1, "أخ الأب يُسمّى uncle (العم أو الخال)."),
-    q("q2", "g3-u1", 3, "Unit 1 - My Family", "Vocabulary", "My mother's mother is my ______.", ["grandmother", "aunt", "cousin", "brother"], 0, "أم الأم هي الجدة grandmother."),
-    q("q3", "g3-u1", 3, "Unit 1 - My Family", "Grammar", "This ______ my sister.", ["are", "am", "is", "be"], 2, "مع المفرد this نستخدم is."),
-    q("q4", "g3-u2", 3, "Unit 2 - Colours & Toys", "Vocabulary", "The sky is ______.", ["red", "blue", "green", "black"], 1, "لون السماء أزرق = blue."),
-    q("q5", "g3-u2", 3, "Unit 2 - Colours & Toys", "Grammar", "I have ______ ball.", ["a", "an", "two", "some"], 0, "قبل الكلمة التي تبدأ بحرف ساكن مثل ball نستخدم a."),
+    q("a0", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "Good morning, ______.", ["class", "night", "bye", "sorry"], 0, "المعلم يحيي التلاميذ بقوله Good morning, class أي صباح الخير يا فصل."),
+    q("a1", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Reading", "The teacher's name is ______.", ["Mr Ahmed", "Mr Gamar", "Mr Hassan", "Mr Osman"], 1, "في الدرس اسم المعلم هو Mr Gamar."),
+    q("a2", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Reading", "Hassan is a new ______.", ["teacher", "pupil", "father", "school"], 1, "حسن تلميذ جديد = a new pupil."),
+    q("a3", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Grammar", "Hassan is ______ El Fashir.", ["from", "in front", "behind", "next"], 0, "نستخدم from للتعبير عن المكان الذي جاء منه الشخص: He is from El Fashir."),
+    q("a4", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "Please sit ______ to Ahmed.", ["next", "front", "behind", "on"], 0, "next to تعني بجانب."),
+    q("a5", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "Hassan is in front of Osman and ______ Mustafa.", ["behind", "next", "from", "to"], 0, "behind تعني خلف، و in front of تعني أمام."),
+    q("a6", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Grammar", "This ______ Hassan.", ["are", "am", "is", "be"], 2, "مع This (مفرد) نستخدم is."),
+    q("a7", "g3-u1-l1", 3, "Unit 1 - Welcome Back to English", "Grammar", "He's from El Fashir. \"He's\" means ______.", ["He has", "He is", "He was", "His"], 1, "He's هي اختصار He is."),
+    q("b0", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "Sunday, Monday, ______, Wednesday.", ["Friday", "Tuesday", "Saturday", "Thursday"], 1, "بعد Monday (الاثنين) يأتي Tuesday (الثلاثاء)."),
+    q("b1", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "Wednesday and ______.", ["Thursday", "Sunday", "Monday", "Tuesday"], 0, "بعد Wednesday (الأربعاء) يأتي Thursday (الخميس)."),
+    q("b2", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "______ and Saturday.", ["Sunday", "Monday", "Friday", "Tuesday"], 2, "يوم الجمعة Friday ويليه السبت Saturday."),
+    q("b3", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Reading", "Is Friday a school day or a free day? Friday is a ______ day.", ["school", "free", "bad", "new"], 1, "الجمعة يوم عطلة = a free day."),
+    q("b4", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Grammar", "What do you do on Tuesday? I ______ to school.", ["go", "goes", "going", "am"], 0, "مع I نستخدم الفعل بدون s: I go to school."),
+    q("b5", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Reading", "Is Monday a school day? Yes, Monday is a ______ day.", ["free", "school", "sleep", "play"], 1, "الاثنين يوم دراسي = a school day."),
+    q("b6", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "How many days are in a week?", ["five", "six", "seven", "eight"], 2, "أيام الأسبوع سبعة = seven."),
+    q("b7", "g3-u1-l2", 3, "Unit 1 - Welcome Back to English", "Vocabulary", "The day after Saturday is ______.", ["Friday", "Sunday", "Monday", "Thursday"], 1, "بعد السبت Saturday يأتي الأحد Sunday."),
     q("q6", "g5-u2", 5, "Unit 2 - Daily Routines", "Grammar", "She ______ to school every morning.", ["go", "goes", "going", "gone"], 1, "مع الضمير المفرد She في المضارع البسيط نضيف (es) للفعل الأساسي ليصبح goes."),
     q("q7", "g5-u2", 5, "Unit 2 - Daily Routines", "Grammar", "They ______ breakfast at 7 o'clock.", ["has", "having", "have", "had to"], 2, "مع الجمع They لا نضيف s للفعل، فنقول have."),
     q("q8", "g5-u2", 5, "Unit 2 - Daily Routines", "Vocabulary", "I brush my ______ before bed.", ["teeth", "shoes", "books", "hair cut"], 0, "نُفرّش الأسنان = brush my teeth."),
@@ -41,7 +52,7 @@ const seed: DB = {
   settings: { mode: "free", monthly_price: 3, default_share: 25 },
 };
 
-const KEY = "eng-primary-db-v1";
+const KEY = "eng-primary-db-v2";
 let db: DB = seed;
 let loaded = false;
 const listeners = new Set<() => void>();
