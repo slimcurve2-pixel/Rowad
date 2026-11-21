@@ -1,0 +1,44 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
+import { useDB } from "@/lib/store";
+
+export const Route = createFileRoute("/grade/$grade")({
+  beforeLoad: ({ params }) => { if (params.grade !== "3" && params.grade !== "5") throw notFound(); },
+  head: ({ params }) => ({ meta: [
+    { title: `Grade ${params.grade} English Lessons` },
+    { name: "description", content: `Units and lesson quizzes for Grade ${params.grade} English.` },
+    { property: "og:title", content: `Grade ${params.grade} English Lessons` },
+    { property: "og:description", content: `Units and lesson quizzes for Grade ${params.grade} English.` },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
+  component: GradePage,
+});
+
+function GradePage() {
+  const { grade } = Route.useParams();
+  const { t } = useI18n();
+  const db = useDB();
+  const lessons = db.lessons.filter((l) => l.grade === Number(grade));
+  const units = [...new Set(lessons.map((l) => l.unit))];
+  return (
+    <div className="space-y-5">
+      <Link to="/" className="text-sm font-bold text-primary">← {t("back")}</Link>
+      <h1 className="font-display text-3xl font-extrabold">{t("grade")} {grade}</h1>
+      {units.map((u) => (
+        <section key={u} className="space-y-2">
+          <h2 className="font-bold text-muted-foreground" dir="ltr">{u}</h2>
+          {lessons.filter((l) => l.unit === u).map((l) => {
+            const n = db.questions.filter((q) => q.lesson_id === l.id).length;
+            return (
+              <Link key={l.id} to="/quiz/$lessonId" params={{ lessonId: l.id }}
+                className="flex items-center justify-between rounded-2xl border-2 border-border bg-card p-4 shadow-sm active:scale-[.99]">
+                <div dir="ltr"><div className="font-bold">{l.title}</div><div className="text-sm text-muted-foreground">{n} {t("questions")}</div></div>
+                <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground">{t("start")}</span>
+              </Link>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  );
+}

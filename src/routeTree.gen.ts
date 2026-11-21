@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TeacherRouteImport } from './routes/teacher'
+import { Route as GradeGradeRouteImport } from './routes/grade.$grade'
+import { Route as QuizLessonIdRouteImport } from './routes/quiz.$lessonId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeacherRoute = TeacherRouteImport.update({
+  id: '/teacher',
+  path: '/teacher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GradeGradeRoute = GradeGradeRouteImport.update({
+  id: '/grade/$grade',
+  path: '/grade/$grade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizLessonIdRoute = QuizLessonIdRouteImport.update({
+  id: '/quiz/$lessonId',
+  path: '/quiz/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/teacher': typeof TeacherRoute
+  '/grade/$grade': typeof GradeGradeRoute
+  '/quiz/$lessonId': typeof QuizLessonIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/teacher': typeof TeacherRoute
+  '/grade/$grade': typeof GradeGradeRoute
+  '/quiz/$lessonId': typeof QuizLessonIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/teacher': typeof TeacherRoute
+  '/grade/$grade': typeof GradeGradeRoute
+  '/quiz/$lessonId': typeof QuizLessonIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
+  id: '__root__' | '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TeacherRoute: typeof TeacherRoute
+  GradeGradeRoute: typeof GradeGradeRoute
+  QuizLessonIdRoute: typeof QuizLessonIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/teacher': {
+      id: '/teacher'
+      path: '/teacher'
+      fullPath: '/teacher'
+      preLoaderRoute: typeof TeacherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grade/$grade': {
+      id: '/grade/$grade'
+      path: '/grade/$grade'
+      fullPath: '/grade/$grade'
+      preLoaderRoute: typeof GradeGradeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz/$lessonId': {
+      id: '/quiz/$lessonId'
+      path: '/quiz/$lessonId'
+      fullPath: '/quiz/$lessonId'
+      preLoaderRoute: typeof QuizLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TeacherRoute: TeacherRoute,
+  GradeGradeRoute: GradeGradeRoute,
+  QuizLessonIdRoute: QuizLessonIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
