@@ -1,0 +1,10 @@
+CREATE TABLE public.assignments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id uuid NOT NULL, share_token uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE, title text NOT NULL, kind text NOT NULL CHECK (kind IN ('quiz','exercise')), grade integer NOT NULL CHECK (grade IN (3,5)), instructions text NOT NULL DEFAULT '', questions jsonb NOT NULL, active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.assignments TO authenticated; GRANT ALL ON public.assignments TO service_role;
+ALTER TABLE public.assignments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY owner_assignments ON public.assignments TO authenticated USING (owner_id = auth.uid()) WITH CHECK (owner_id = auth.uid());
+CREATE TABLE public.assignment_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), assignment_id uuid NOT NULL REFERENCES public.assignments(id) ON DELETE CASCADE, student_name text NOT NULL, answers jsonb NOT NULL, score integer NOT NULL, total integer NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.assignment_submissions TO authenticated; GRANT ALL ON public.assignment_submissions TO service_role;
+ALTER TABLE public.assignment_submissions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY teacher_reads_submissions ON public.assignment_submissions FOR SELECT TO authenticated USING (EXISTS (SELECT 1 FROM public.assignments a WHERE a.id = assignment_id AND a.owner_id = auth.uid()));
+CREATE INDEX assignment_submissions_assignment_idx ON public.assignment_submissions(assignment_id);
+CREATE TABLE public.speech_access (id text PRIMARY KEY, blocked boolean NOT NULL DEFAULT false, reason text NOT NULL DEFAULT ''); GRANT ALL ON public.speech_access TO service_role; ALTER TABLE public.speech_access ENABLE ROW LEVEL SECURITY;

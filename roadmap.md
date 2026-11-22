@@ -1,0 +1,3 @@
+- [ ] Add pronunciation, spelling practice and Arabic explanations to lessons.
+- [ ] Add teacher-owned Cloud assignments, share links, closing and student results.
+- [ ] Verify learning and assignment flows and save changes.

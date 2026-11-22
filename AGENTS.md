@@ -29,3 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Data lives in src/lib/store.ts (localStorage) shaped like future tables lessons/questions/attempts/teachers_revenue so it can swap to Lovable Cloud without UI changes.
+- Keep existing practice data local; teacher assignments and submissions use Cloud with owner-scoped authenticated functions and random share-token student access, so results reach teachers across devices without exposing other students.
+- Stream pronunciation through the server speech route and PCM player; keep gateway credentials server-only and persist access blocks to prevent repeated denied synthesis.

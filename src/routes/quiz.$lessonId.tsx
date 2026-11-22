@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { update, uid, useDB, type Attempt } from "@/lib/store";
+import { LearningTools } from "@/components/LearningTools";
 
 export const Route = createFileRoute("/quiz/$lessonId")({
   head: () => ({ meta: [
@@ -55,7 +56,8 @@ function Quiz() {
           {qs.map((q, k) => { const a = answers[k]; return (
             <div key={q.id} className={`rounded-xl p-3 ${a?.correct ? "bg-success/10" : "bg-destructive/10"}`}>
               <div dir="ltr" className="font-bold">{a?.correct ? "✅" : "❌"} {q.question}</div>
-              {!a?.correct && <div className="text-sm" dir="rtl">{q.options[q.correct_index]} — {q.explanation_ar}</div>}
+              <div className="text-sm" dir="rtl">{q.options[q.correct_index]} — {q.explanation_ar}</div>
+              <LearningTools text={q.options[q.correct_index] ?? ""} spelling />
             </div>); })}
         </div>
         <button onClick={() => { setAnswers([]); setI(0); }} className="w-full rounded-2xl bg-primary p-4 font-bold text-primary-foreground">{t("retry")}</button>
@@ -64,11 +66,13 @@ function Quiz() {
     );
   }
 
-  const q = qs[i]!;
+  const q = qs[i];
+  if (!q) return <p>لا توجد أسئلة / No questions available</p>;
   const isRight = chosen === q.correct_index;
   const onCheck = () => {
+    if (chosen === null) return;
     if (!checked) { setChecked(true); return; }
-    const next = [...answers, { question_id: q.id, chosen: chosen!, correct: isRight }];
+    const next = [...answers, { question_id: q.id, chosen, correct: isRight }];
     setAnswers(next); setChecked(false); setChosen(null);
     if (next.length === qs.length) {
       const attempt: Attempt = { id: uid(), student_name: name.trim(), grade: lesson.grade, lesson_id: lesson.id, teacher_code: code.trim() || null, answers: next, score: next.filter((a) => a.correct).length, total: qs.length, created_at: new Date().toISOString() };
@@ -80,6 +84,7 @@ function Quiz() {
       <div className="h-3 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary transition-all" style={{ width: `${(i / qs.length) * 100}%` }} /></div>
       <div className="text-sm font-bold text-muted-foreground" dir="ltr">{q.skill} · {i + 1}/{qs.length}</div>
       <h2 className="font-display text-2xl font-extrabold" dir="ltr">{q.question}</h2>
+      <LearningTools key={q.id} text={q.question.replace(/_+/g, "blank")} />
       <div className="grid gap-3" dir="ltr">
         {q.options.map((o, k) => {
           const state = checked ? (k === q.correct_index ? "border-success bg-success/15" : k === chosen ? "border-destructive bg-destructive/10" : "border-border bg-card opacity-60") : k === chosen ? "border-primary bg-secondary" : "border-border bg-card";
@@ -89,7 +94,8 @@ function Quiz() {
       {checked && (
         <div className={`rounded-2xl p-4 ${isRight ? "bg-success/15" : "bg-destructive/10"}`}>
           <div className="font-bold">{isRight ? t("correct") : t("wrong")}</div>
-          {!isRight && <p dir="rtl" className="mt-1">{q.explanation_ar}</p>}
+          <p dir="rtl" className="mt-1">{q.explanation_ar}</p>
+          <LearningTools key={`${q.id}-answer`} text={q.options[q.correct_index] ?? ""} spelling />
         </div>
       )}
       <button disabled={chosen === null} onClick={onCheck} className="w-full rounded-2xl bg-primary p-4 text-lg font-bold text-primary-foreground disabled:opacity-40">{checked ? t("next") : t("check")}</button>

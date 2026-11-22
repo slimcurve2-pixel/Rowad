@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { parseQuestions, teacherRevenue, update, useDB } from "@/lib/store";
+import { TeacherRoom } from "@/components/TeacherRoom";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/teacher")({
   head: () => ({ meta: [
@@ -14,20 +16,21 @@ export const Route = createFileRoute("/teacher")({
   component: Teacher,
 });
 
-const tabs = [["perf", "الأداء", "Performance"], ["bank", "بنك الأسئلة", "Question bank"], ["money", "الاشتراك والعمولة", "Plans & share"]] as const;
+const tabs = [["room", "غرفة المعلم", "Teacher room"], ["perf", "الأداء", "Performance"], ["bank", "بنك الأسئلة", "Question bank"], ["money", "الاشتراك والعمولة", "Plans & share"]] as const;
 const card = "rounded-2xl border-2 border-border bg-card p-4";
 const input = "w-full rounded-xl border-2 border-input bg-background p-2";
 
 function Teacher() {
   const { lang } = useI18n();
   const ar = lang === "ar";
-  const [tab, setTab] = useState<(typeof tabs)[number][0]>("perf");
+  const [tab, setTab] = useState<(typeof tabs)[number][0]>("room");
   return (
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-extrabold">{ar ? "لوحة المعلم / الإدارة" : "Teacher / Admin dashboard"}</h1>
       <div className="flex gap-1 overflow-x-auto rounded-2xl bg-muted p-1">
-        {tabs.map(([k, a, e]) => <button key={k} onClick={() => setTab(k)} className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-bold ${tab === k ? "bg-card shadow" : "text-muted-foreground"}`}>{ar ? a : e}</button>)}
+        {tabs.map(([k, a, e]) => <Button variant="ghost" key={k} onClick={() => setTab(k)} className={`shrink-0 whitespace-nowrap px-3 py-2 text-sm font-bold ${tab === k ? "bg-card shadow" : "text-muted-foreground"}`}>{ar ? a : e}</Button>)}
       </div>
+      {tab === "room" && <TeacherRoom />}
       {tab === "perf" && <Perf ar={ar} />}
       {tab === "bank" && <Bank ar={ar} />}
       {tab === "money" && <Money ar={ar} />}

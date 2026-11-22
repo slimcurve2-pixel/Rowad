@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TeacherRouteImport } from './routes/teacher'
+import { Route as AssignmentTokenRouteImport } from './routes/assignment.$token'
 import { Route as GradeGradeRouteImport } from './routes/grade.$grade'
 import { Route as QuizLessonIdRouteImport } from './routes/quiz.$lessonId'
+import { Route as ApiPublicSpeechRouteImport } from './routes/api/public/speech'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const TeacherRoute = TeacherRouteImport.update({
   id: '/teacher',
   path: '/teacher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssignmentTokenRoute = AssignmentTokenRouteImport.update({
+  id: '/assignment/$token',
+  path: '/assignment/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GradeGradeRoute = GradeGradeRouteImport.update({
@@ -34,39 +41,71 @@ const QuizLessonIdRoute = QuizLessonIdRouteImport.update({
   path: '/quiz/$lessonId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSpeechRoute = ApiPublicSpeechRouteImport.update({
+  id: '/api/public/speech',
+  path: '/api/public/speech',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/teacher': typeof TeacherRoute
+  '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/api/public/speech': typeof ApiPublicSpeechRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/teacher': typeof TeacherRoute
+  '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/api/public/speech': typeof ApiPublicSpeechRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/teacher': typeof TeacherRoute
+  '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/api/public/speech': typeof ApiPublicSpeechRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
+  fullPaths:
+    | '/'
+    | '/teacher'
+    | '/assignment/$token'
+    | '/grade/$grade'
+    | '/quiz/$lessonId'
+    | '/api/public/speech'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
-  id: '__root__' | '/' | '/teacher' | '/grade/$grade' | '/quiz/$lessonId'
+  to:
+    | '/'
+    | '/teacher'
+    | '/assignment/$token'
+    | '/grade/$grade'
+    | '/quiz/$lessonId'
+    | '/api/public/speech'
+  id:
+    | '__root__'
+    | '/'
+    | '/teacher'
+    | '/assignment/$token'
+    | '/grade/$grade'
+    | '/quiz/$lessonId'
+    | '/api/public/speech'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TeacherRoute: typeof TeacherRoute
+  AssignmentTokenRoute: typeof AssignmentTokenRoute
   GradeGradeRoute: typeof GradeGradeRoute
   QuizLessonIdRoute: typeof QuizLessonIdRoute
+  ApiPublicSpeechRoute: typeof ApiPublicSpeechRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeacherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assignment/$token': {
+      id: '/assignment/$token'
+      path: '/assignment/$token'
+      fullPath: '/assignment/$token'
+      preLoaderRoute: typeof AssignmentTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/grade/$grade': {
       id: '/grade/$grade'
       path: '/grade/$grade'
@@ -99,14 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizLessonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/speech': {
+      id: '/api/public/speech'
+      path: '/api/public/speech'
+      fullPath: '/api/public/speech'
+      preLoaderRoute: typeof ApiPublicSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TeacherRoute: TeacherRoute,
+  AssignmentTokenRoute: AssignmentTokenRoute,
   GradeGradeRoute: GradeGradeRoute,
   QuizLessonIdRoute: QuizLessonIdRoute,
+  ApiPublicSpeechRoute: ApiPublicSpeechRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
