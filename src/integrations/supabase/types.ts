@@ -91,6 +91,36 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_explanations: {
+        Row: {
+          arabic_text: string
+          card_order: number
+          created_at: string
+          english_example: string
+          id: string
+          lesson_id: string
+          owner_id: string | null
+        }
+        Insert: {
+          arabic_text: string
+          card_order: number
+          created_at?: string
+          english_example: string
+          id?: string
+          lesson_id: string
+          owner_id?: string | null
+        }
+        Update: {
+          arabic_text?: string
+          card_order?: number
+          created_at?: string
+          english_example?: string
+          id?: string
+          lesson_id?: string
+          owner_id?: string | null
+        }
+        Relationships: []
+      }
       speech_access: {
         Row: {
           blocked: boolean

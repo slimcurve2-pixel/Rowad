@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { EXPLANATION_SEED, type LessonExplanation } from "./explanations";
 
 // Shapes mirror future Supabase tables: lessons, questions, attempts, teachers_revenue.
 export type Lesson = { id: string; grade: 3 | 5; subject: string; unit: string; title: string };
@@ -12,12 +13,13 @@ export type Attempt = {
 };
 export type Teacher = { code: string; name: string; share_percent: number };
 export type Settings = { mode: "free" | "paid"; monthly_price: number; default_share: number };
-export type DB = { lessons: Lesson[]; questions: Question[]; attempts: Attempt[]; teachers: Teacher[]; settings: Settings };
+export type DB = { lessons: Lesson[]; questions: Question[]; attempts: Attempt[]; teachers: Teacher[]; settings: Settings; lesson_explanations: LessonExplanation[] };
 
 const q = (id: string, lesson_id: string, grade: 3 | 5, unit: string, skill: string, question: string, options: string[], correct_index: number, explanation_ar: string): Question =>
   ({ id, lesson_id, grade, subject: "English", unit, skill, question, options, correct_index, explanation_ar });
 
 const seed: DB = {
+  lesson_explanations: EXPLANATION_SEED,
   lessons: [
     { id: "g3-u1-l1", grade: 3, subject: "English", unit: "Unit 1 - Welcome Back to English", title: "Lesson 1 - A new pupil" },
     { id: "g3-u1-l2", grade: 3, subject: "English", unit: "Unit 1 - Welcome Back to English", title: "Lesson 2 - Days of the week" },
@@ -90,7 +92,7 @@ export function parseQuestions(text: string, lesson: Lesson): Question[] {
   return t.split("\n").filter((l) => l.includes("|")).map((line) => {
     const parts = line.split("|").map((s) => s.trim());
     const question = parts[0] ?? "";
-    const expl = parts.length > 5 ? parts[parts.length - 1]! : "";
+    const expl = parts.length > 5 ? (parts[parts.length - 1] ?? "") : "";
     const opts = parts.slice(1, expl ? -1 : undefined);
     const ci = Math.max(0, opts.findIndex((o) => o.startsWith("*")));
     return q(uid(), lesson.id, lesson.grade, lesson.unit, "General", question, opts.map((o) => o.replace(/^\*/, "")), ci, expl);

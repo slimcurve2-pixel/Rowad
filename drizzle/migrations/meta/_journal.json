@@ -8,6 +8,13 @@
       "when": 1795338134904,
       "tag": "0000_teacher_assignments",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795392366638,
+      "tag": "0001_lesson_explanations",
+      "breakpoints": true
     }
   ]
 }

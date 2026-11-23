@@ -5,9 +5,9 @@ import { useDB } from "@/lib/store";
 export const Route = createFileRoute("/grade/$grade")({
   beforeLoad: ({ params }) => { if (params.grade !== "3" && params.grade !== "5") throw notFound(); },
   head: ({ params }) => ({ meta: [
-    { title: `Grade ${params.grade} English Lessons` },
+    { title: `Rowad – Grade ${params.grade} English Lessons` },
     { name: "description", content: `Units and lesson quizzes for Grade ${params.grade} English.` },
-    { property: "og:title", content: `Grade ${params.grade} English Lessons` },
+    { property: "og:title", content: `Rowad – Grade ${params.grade} English Lessons` },
     { property: "og:description", content: `Units and lesson quizzes for Grade ${params.grade} English.` },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -24,6 +24,7 @@ function GradePage() {
     <div className="space-y-5">
       <Link to="/" className="text-sm font-bold text-primary">← {t("back")}</Link>
       <h1 className="font-display text-3xl font-extrabold">{t("grade")} {grade}</h1>
+      <p className="text-xl font-bold text-primary">{t("subject")}</p>
       {units.map((u) => (
         <section key={u} className="space-y-2">
           <h2 className="font-bold text-muted-foreground" dir="ltr">{u}</h2>

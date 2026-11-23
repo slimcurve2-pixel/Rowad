@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n";
 const assignmentQuery = (token: string) => queryOptions({ queryKey: ["student-assignment", token], queryFn: () => readAssignment({ data: { token } }), retry: false, staleTime: 0 });
 export const Route = createFileRoute("/assignment/$token")({
   loader: ({ params, context }) => context.queryClient.ensureQueryData(assignmentQuery(params.token)),
-  head: () => ({ meta: [{ title: "Teacher Assignment – Primary English" }, { name: "description", content: "Complete your teacher's English test or exercise and receive Arabic explanations." }, { property: "og:title", content: "Teacher Assignment – Primary English" }, { property: "og:description", content: "Complete your teacher's English test or exercise and receive Arabic explanations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Rowad – Teacher Assignment" }, { name: "description", content: "Complete your teacher's English test or exercise and receive Arabic explanations." }, { property: "og:title", content: "Rowad – Teacher Assignment" }, { property: "og:description", content: "Complete your teacher's English test or exercise and receive Arabic explanations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   errorComponent: ({ error }) => <div className="space-y-4"><h1 className="text-xl font-bold">الواجب غير متاح / Assignment unavailable</h1><p role="alert">{error instanceof Error ? error.message : "تعذّر فتح الواجب / Unable to open assignment"}</p><Link to="/" className="text-primary">الرئيسية / Home</Link></div>,
   component: Assignment,
 });

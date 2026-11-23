@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 type Lang = "ar" | "en";
 const dict = {
-  appName: ["إنجليزي الابتدائي", "Primary English"],
+  appName: ["روّاد", "Rowad"],
+  subject: ["اللغة الإنجليزية", "English"],
   tagline: ["تدرّب على دروس الإنجليزي بطريقة ممتعة", "Practice English lessons the fun way"],
   chooseGrade: ["اختر صفك", "Choose your grade"],
   grade: ["الصف", "Grade"],

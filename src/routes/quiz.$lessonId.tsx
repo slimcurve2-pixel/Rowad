@@ -1,14 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useI18n } from "@/lib/i18n";
 import { update, uid, useDB, type Attempt } from "@/lib/store";
 import { LearningTools } from "@/components/LearningTools";
+import { Button } from "@/components/ui/button";
+import { explanationsQuery } from "@/lib/explanations-query";
+import { explanationStage } from "@/lib/explanations";
 
 export const Route = createFileRoute("/quiz/$lessonId")({
+  loader: ({ params, context }) => context.queryClient.ensureQueryData(explanationsQuery(params.lessonId)),
   head: () => ({ meta: [
-    { title: "Lesson Quiz – Primary English" },
+    { title: "Rowad (روّاد) – Lesson Practice & Quiz" },
     { name: "description", content: "Short interactive quiz with instant feedback and Arabic explanations." },
-    { property: "og:title", content: "Lesson Quiz – Primary English" },
+    { property: "og:title", content: "Rowad (روّاد) – Lesson Practice & Quiz" },
     { property: "og:description", content: "Short interactive quiz with instant feedback and Arabic explanations." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -17,17 +22,24 @@ export const Route = createFileRoute("/quiz/$lessonId")({
 
 function Quiz() {
   const { lessonId } = Route.useParams();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const ar = lang === "ar";
+  const { data: explanationCards } = useSuspenseQuery(explanationsQuery(lessonId));
   const db = useDB();
   const lesson = db.lessons.find((l) => l.id === lessonId);
   const qs = db.questions.filter((q) => q.lesson_id === lessonId);
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [started, setStarted] = useState(false);
+  const [stage, setStage] = useState<"explanation" | "questions">("explanation");
+  const [cardIndex, setCardIndex] = useState(0);
   const [i, setI] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [answers, setAnswers] = useState<Attempt["answers"]>([]);
+  useEffect(() => {
+    if (explanationCards.length) update(d => ({ ...d, lesson_explanations: [...d.lesson_explanations.filter(c => c.lesson_id !== lessonId), ...explanationCards] }));
+  }, [explanationCards, lessonId]);
 
   if (!lesson) return <p>Lesson not found. <Link to="/" className="text-primary">Home</Link></p>;
   const done = answers.length === qs.length && qs.length > 0 && !checked;
@@ -39,9 +51,21 @@ function Quiz() {
       <p className="text-muted-foreground">{qs.length} {t("questions")}</p>
       <input className="w-full rounded-xl border-2 border-input bg-card p-3" placeholder={t("yourName")} value={name} onChange={(e) => setName(e.target.value)} />
       <input className="w-full rounded-xl border-2 border-input bg-card p-3" placeholder={t("teacherCode")} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} dir="ltr" />
-      <button disabled={!name.trim() || !qs.length} onClick={() => setStarted(true)} className="w-full rounded-2xl bg-primary p-4 text-lg font-bold text-primary-foreground disabled:opacity-40">{t("start")}</button>
+      <Button disabled={!name.trim() || !qs.length} onClick={() => { setStarted(true); setStage(explanationCards.length ? "explanation" : "questions"); }} className="h-14 w-full rounded-2xl text-lg font-bold">{t("start")}</Button>
     </div>
   );
+
+  const explanation = explanationCards[cardIndex];
+  if (stage === "explanation" && explanation) return <div className="space-y-6">
+    <h1 className="text-2xl font-extrabold" dir="ltr">{lesson.title}</h1>
+    <p className="text-sm font-bold text-muted-foreground">{ar ? "نتعلّم أولًا" : "Learn first"} · {cardIndex + 1}/{explanationCards.length}</p>
+    <article className="space-y-6 rounded-2xl border-2 border-border bg-card p-6">
+      <p dir="rtl" className="text-2xl font-bold leading-relaxed">{explanation.arabic_text}</p>
+      <p dir="ltr" className="break-words text-2xl font-bold leading-relaxed text-primary">{explanation.english_example}</p>
+      <LearningTools key={explanation.id} text={explanation.english_example} />
+    </article>
+    <Button className="h-14 w-full rounded-2xl text-lg font-bold" onClick={() => { if (explanationStage(cardIndex, explanationCards.length) === "questions") setStage("questions"); else setCardIndex(cardIndex + 1); }}>{cardIndex + 1 === explanationCards.length ? (ar ? "ابدأ الأسئلة" : "Start questions") : t("next")}</Button>
+  </div>;
 
   if (done) {
     const score = answers.filter((a) => a.correct).length;
@@ -94,7 +118,8 @@ function Quiz() {
       {checked && (
         <div className={`rounded-2xl p-4 ${isRight ? "bg-success/15" : "bg-destructive/10"}`}>
           <div className="font-bold">{isRight ? t("correct") : t("wrong")}</div>
-          <p dir="rtl" className="mt-1">{q.explanation_ar}</p>
+          <p dir="rtl" className="mt-1">{isRight ? q.explanation_ar : `${ar ? "سبب الخطأ: " : "سبب الخطأ: "}${q.explanation_ar}`}</p>
+          {!isRight && <p className="mt-2 font-bold" dir="ltr">{ar ? "الإجابة الصحيحة" : "Correct answer"}: {q.options[q.correct_index]}</p>}
           <LearningTools key={`${q.id}-answer`} text={q.options[q.correct_index] ?? ""} spelling />
         </div>
       )}

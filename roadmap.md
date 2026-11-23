@@ -1,3 +1,6 @@
-- [ ] Add pronunciation, spelling practice and Arabic explanations to lessons.
-- [ ] Add teacher-owned Cloud assignments, share links, closing and student results.
-- [ ] Verify learning and assignment flows and save changes.
+- [x] Add pronunciation, spelling practice and Arabic explanations to lessons.
+- [x] Add teacher-owned Cloud assignments, share links, closing and student results.
+- [x] Verify learning and assignment flows and save changes.
+- [x] Rename the app Rowad (روّاد), keeping English first and subject-ready data.
+- [x] Add 3–4 stored explanation cards before each existing lesson quiz and teacher editing.
+- [x] Show a short Arabic mistake explanation followed by the correct answer.

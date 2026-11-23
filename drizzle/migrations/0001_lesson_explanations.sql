@@ -1,0 +1,5 @@
+CREATE TABLE public.lesson_explanations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), lesson_id text NOT NULL, card_order integer NOT NULL CHECK(card_order BETWEEN 1 AND 4), arabic_text text NOT NULL, english_example text NOT NULL, owner_id uuid, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(lesson_id,card_order));
+GRANT SELECT ON public.lesson_explanations TO anon; GRANT SELECT, INSERT, UPDATE, DELETE ON public.lesson_explanations TO authenticated; GRANT ALL ON public.lesson_explanations TO service_role;
+ALTER TABLE public.lesson_explanations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY students_read_explanations ON public.lesson_explanations FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY teachers_manage_explanations ON public.lesson_explanations FOR ALL TO authenticated USING (owner_id = auth.uid() OR EXISTS(SELECT 1 FROM public.assignments a WHERE a.owner_id = auth.uid())) WITH CHECK (owner_id = auth.uid() OR EXISTS(SELECT 1 FROM public.assignments a WHERE a.owner_id = auth.uid()));

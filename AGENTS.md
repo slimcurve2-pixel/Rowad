@@ -31,3 +31,5 @@ use the editor.
 - Data lives in src/lib/store.ts (localStorage) shaped like future tables lessons/questions/attempts/teachers_revenue so it can swap to Lovable Cloud without UI changes.
 - Keep existing practice data local; teacher assignments and submissions use Cloud with owner-scoped authenticated functions and random share-token student access, so results reach teachers across devices without exposing other students.
 - Stream pronunciation through the server speech route and PCM player; keep gateway credentials server-only and persist access blocks to prevent repeated denied synthesis.
+- Store lesson explanation cards in Cloud and mirror them in the existing local store; load prewritten ordered cards before quiz questions and save teacher edits through authenticated RLS-scoped functions, avoiding per-visit AI generation.
+- Keep subject identifiers on lessons and questions independent from the app brand, so adding school subjects does not require changing learning or assignment data shapes.

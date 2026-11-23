@@ -4,12 +4,13 @@ import { useI18n } from "@/lib/i18n";
 import { parseQuestions, teacherRevenue, update, useDB } from "@/lib/store";
 import { TeacherRoom } from "@/components/TeacherRoom";
 import { Button } from "@/components/ui/button";
+import { ExplanationEditor } from "@/components/ExplanationEditor";
 
 export const Route = createFileRoute("/teacher")({
   head: () => ({ meta: [
-    { title: "Teacher Dashboard – Primary English" },
+    { title: "Rowad (روّاد) – Teacher Dashboard" },
     { name: "description", content: "Track student results, weak topics, question bank and teacher revenue share." },
-    { property: "og:title", content: "Teacher Dashboard – Primary English" },
+    { property: "og:title", content: "Rowad (روّاد) – Teacher Dashboard" },
     { property: "og:description", content: "Track student results, weak topics, question bank and teacher revenue share." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -34,6 +35,7 @@ function Teacher() {
       {tab === "perf" && <Perf ar={ar} />}
       {tab === "bank" && <Bank ar={ar} />}
       {tab === "money" && <Money ar={ar} />}
+      <ExplanationEditor />
     </div>
   );
 }

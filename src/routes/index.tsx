@@ -4,9 +4,9 @@ import { useDB } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Primary English – Choose Grade 3 or 5" },
+    { title: "Rowad (روّاد) – English for Grades 3 & 5" },
     { name: "description", content: "Free English practice quizzes for Grades 3 and 5 with Arabic explanations." },
-    { property: "og:title", content: "Primary English – Choose Grade 3 or 5" },
+    { property: "og:title", content: "Rowad (روّاد) – English for Grades 3 & 5" },
     { property: "og:description", content: "Free English practice quizzes for Grades 3 and 5 with Arabic explanations." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -19,7 +19,9 @@ function Index() {
   return (
     <div className="space-y-6">
       <section className="rounded-3xl bg-primary p-6 text-primary-foreground">
-        <h1 className="font-display text-3xl font-extrabold leading-tight">{t("tagline")}</h1>
+        <h1 className="font-display text-3xl font-extrabold leading-tight">{t("appName")}</h1>
+        <p className="text-xl font-bold">{t("subject")}</p>
+        <p>{t("tagline")}</p>
         <p className="mt-2 opacity-90">{t("chooseGrade")} 👇</p>
       </section>
       <div className="grid grid-cols-2 gap-4">
