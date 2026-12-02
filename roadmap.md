@@ -4,3 +4,4 @@
 - [x] Rename the app Rowad (روّاد), keeping English first and subject-ready data.
 - [x] Add 3–4 stored explanation cards before each existing lesson quiz and teacher editing.
 - [x] Show a short Arabic mistake explanation followed by the correct answer.
+- [x] Add Grade 5 Unit 1 ("Back to School") 8 lessons, questions, and 4 explanation cards each (local + Cloud).

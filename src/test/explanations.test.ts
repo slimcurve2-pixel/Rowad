@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { EXPLANATION_SEED, explanationInput, explanationStage } from "@/lib/explanations";
+import { getSeedDB } from "@/lib/store";
 describe("Lesson explanation rules", () => {
-  it("provides 3–4 ordered cards for all four existing lessons", () => {
-    for (const id of ["g3-u1-l1", "g3-u1-l2", "g5-u2", "g5-u3"]) {
+  it("provides 4 ordered cards and Arabic-explained questions for every seeded lesson including Grade 5 Unit 1", () => {
+    const db = getSeedDB();
+    const g5u1 = ["g5-u1-l1", "g5-u1-l2", "g5-u1-l3", "g5-u1-l4", "g5-u1-l5", "g5-u1-l6", "g5-u1-l7", "g5-u1-l8"];
+    for (const id of g5u1) {
+      const lesson = db.lessons.find((l) => l.id === id);
+      expect(lesson?.grade).toBe(5);
+      expect(lesson?.unit).toBe("Unit 1 - Back to School");
+    }
+    for (const id of ["g3-u1-l1", "g3-u1-l2", ...g5u1, "g5-u2", "g5-u3"]) {
       const cards = EXPLANATION_SEED.filter(c => c.lesson_id === id);
-      expect(cards.length).toBeGreaterThanOrEqual(3); expect(cards.length).toBeLessThanOrEqual(4);
       expect(cards.map(c => c.card_order)).toEqual([1, 2, 3, 4]);
+      const qs = db.questions.filter(q => q.lesson_id === id);
+      expect(qs.length).toBeGreaterThanOrEqual(2);
+      expect(qs.every(q => q.explanation_ar.trim().length > 0 && q.correct_index >= 0 && q.correct_index < q.options.length)).toBe(true);
     }
   });
   it("keeps the student in explanations until the last card", () => {
