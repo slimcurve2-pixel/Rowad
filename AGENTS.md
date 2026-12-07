@@ -33,3 +33,4 @@ use the editor.
 - Stream pronunciation through the server speech route and PCM player; keep gateway credentials server-only and persist access blocks to prevent repeated denied synthesis.
 - Store lesson explanation cards in Cloud and mirror them in the existing local store; load prewritten ordered cards before quiz questions and save teacher edits through authenticated RLS-scoped functions, avoiding per-visit AI generation.
 - Keep subject identifiers on lessons and questions independent from the app brand, so adding school subjects does not require changing learning or assignment data shapes.
+- Grades 1–12 are listed from src/lib/grades.ts (UI only); lesson data types stay 3|5 until content for other grades is added. Speaking-corner dialogues live in src/lib/dialogues.ts and use browser speech recognition (free, no server cost) with typed fallback.

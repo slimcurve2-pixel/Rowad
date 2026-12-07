@@ -1,9 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { useDB } from "@/lib/store";
+import { gradeInfo } from "@/lib/grades";
+import { DIALOGUES } from "@/lib/dialogues";
 
 export const Route = createFileRoute("/grade/$grade")({
-  beforeLoad: ({ params }) => { if (params.grade !== "3" && params.grade !== "5") throw notFound(); },
+  beforeLoad: ({ params }) => { if (!gradeInfo(Number(params.grade))) throw notFound(); },
   head: ({ params }) => ({ meta: [
     { title: `Rowad – Grade ${params.grade} English Lessons` },
     { name: "description", content: `Units and lesson quizzes for Grade ${params.grade} English.` },
@@ -16,15 +18,20 @@ export const Route = createFileRoute("/grade/$grade")({
 
 function GradePage() {
   const { grade } = Route.useParams();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const ar = lang === "ar";
+  const info = gradeInfo(Number(grade));
+  const hasTalk = DIALOGUES.some((d) => d.grade === Number(grade));
   const db = useDB();
   const lessons = db.lessons.filter((l) => l.grade === Number(grade));
   const units = [...new Set(lessons.map((l) => l.unit))];
   return (
     <div className="space-y-5">
       <Link to="/" className="text-sm font-bold text-primary">← {t("back")}</Link>
-      <h1 className="font-display text-3xl font-extrabold">{t("grade")} {grade}</h1>
+      <h1 className="font-display text-3xl font-extrabold">{t("grade")} {info ? (ar ? info.ar : info.en) : grade}</h1>
       <p className="text-xl font-bold text-primary">{t("subject")}</p>
+      {!lessons.length && <div className="rounded-2xl border-2 border-dashed border-border p-6 text-center text-lg font-bold text-muted-foreground">{ar ? "دروس هذا الصف قريباً ⏳" : "Lessons for this grade are coming soon ⏳"}</div>}
+      {hasTalk && <Link to="/speak/$grade" params={{ grade }} className="block rounded-2xl bg-secondary p-4 text-center text-lg font-extrabold text-secondary-foreground">🎤 {ar ? "ركن المحادثة" : "Speaking corner"}</Link>}
       {units.map((u) => (
         <section key={u} className="space-y-2">
           <h2 className="font-bold text-muted-foreground" dir="ltr">{u}</h2>
