@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       assignment_submissions: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           assignment_id: string
           created_at: string
           id: string
@@ -24,8 +24,9 @@ export type Database = {
           student_name: string
           total: number
         }
+        ComputedFields: never
         Insert: {
-          answers: Json
+          answers: NonNullable<Json>
           assignment_id: string
           created_at?: string
           id?: string
@@ -34,7 +35,7 @@ export type Database = {
           total: number
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           assignment_id?: string
           created_at?: string
           id?: string
@@ -61,10 +62,11 @@ export type Database = {
           instructions: string
           kind: string
           owner_id: string
-          questions: Json
+          questions: NonNullable<Json>
           share_token: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -73,7 +75,7 @@ export type Database = {
           instructions?: string
           kind: string
           owner_id: string
-          questions: Json
+          questions: NonNullable<Json>
           share_token?: string
           title: string
         }
@@ -85,7 +87,7 @@ export type Database = {
           instructions?: string
           kind?: string
           owner_id?: string
-          questions?: Json
+          questions?: NonNullable<Json>
           share_token?: string
           title?: string
         }
@@ -101,6 +103,7 @@ export type Database = {
           lesson_id: string
           owner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           arabic_text: string
           card_order: number
@@ -127,6 +130,7 @@ export type Database = {
           id: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           id: string
