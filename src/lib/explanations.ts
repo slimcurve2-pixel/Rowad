@@ -73,6 +73,54 @@ const content: Record<string, [string, string][]> = {
     ["لون النعامة أسود وأبيض، ويصل طول جناحيها إلى مترين.", "An ostrich is black and white, and it has 2m wings."],
     ["نتدرّب على التهجئة الصحيحة للكلمات المهمة في الوحدة لنكتبها بثقة.", "Spelling practice: Science, crocodile, ostrich, flag."],
   ],
+  "g8-u1-l1": [
+    ["الجفاف (drought) يعني عدم وجود مطر كافٍ لفترة طويلة. في عام ١٩٨٤ لم يهطل المطر في السودان لسنوات.", "In 1984, there wasn't any rain for many years."],
+    ["نستخدم not enough للنقص و enough للكفاية قبل الاسم.", "There's not enough rain. There's enough rain."],
+    ["نستخدم too قبل الصفة بمعنى «زيادة عن اللازم»، و too much قبل الاسم غير المعدود.", "It's too hot. There's too much rain."],
+    ["الطقس في السودان مختلف: الشمال جاف جدًا، والخرطوم تمطر من يوليو إلى سبتمبر، والعواصف الرملية تسمى الهبوب.", "There are lots of sandstorms. They are called haboobs."],
+  ],
+  "g8-u1-l2": [
+    ["الصحراء مكان فيه نباتات قليلة جدًا وماء قليل. أكبر صحراء في العالم هي الصحراء الكبرى.", "The biggest desert in the world is the Sahara Desert."],
+    ["نحتاج الأشجار لحياتنا؛ فهي تعطينا الأكسجين والغذاء والأدوية، لكن الغابات تصغر كل عام.", "Trees give us oxygen, food and medicines."],
+    ["صيغة التفضيل العليا: نضيف the و est للصفة القصيرة: high ← the highest، large ← the largest.", "Mount Kilimanjaro is the highest mountain in Africa."],
+    ["صيغ خاصة: big ← the biggest، dry ← the driest، good ← the best (شاذة).", "I think the longest river is the Nile."],
+  ],
+  "g8-u1-l3": [
+    ["يحتفل العالم بيوم البيئة العالمي في الخامس من يونيو كل عام.", "World Environment Day is on the 5th of June."],
+    ["الجمعية السودانية للبيئة تدعونا للاجتماع في سوق أم درمان الساعة التاسعة صباحًا لننظّف البيئة.", "Come along and help us tidy up our environment."],
+    ["البيئة النظيفة تحمينا من الأمراض وتجعلنا أسعد وأكثر صحة.", "A clean environment protects us from diseases."],
+    ["لتقديم اقتراح نستخدم Let's ثم الفعل في صورته الأساسية.", "Let's clean the town!"],
+  ],
+  "g8-u1-l4": [
+    ["أطفال من بلدان مختلفة يتحدثون عن البيئة: ماري من كينيا، عمر من الأردن، تيم من نيوزيلندا، روبينا من بنغلاديش.", "Mary is from Kenya and Omar is from Jordan."],
+    ["في بنغلاديش يستخدم كثيرون المواقد الشمسية لأن دخان حرق الخشب يمرض الناس.", "The smoke from wood fires makes people ill."],
+    ["ليس لدى الجميع ماء كافٍ؛ بعض الناس يمشون مسافة طويلة لجلب الماء.", "Some people walk a long way to get their water."],
+    ["نحمي البيئة بأفعال بسيطة مثل إعادة تدوير النفايات. نستخدم We can لاقتراح ما نستطيع فعله.", "How can we protect the environment? We can recycle our rubbish."],
+  ],
+  "g8-u1-l5": [
+    ["قد يبدأ حريق الغابة بالبرق عندما يضرب شجرة، وقد يستمر طويلاً ويحرق أشجارًا كثيرة.", "Lightning can hit a tree and start a fire."],
+    ["عندما تقترب النار من المدينة يجب على الناس ترك بيوتهم والذهاب إلى مكان آمن. have to تعني «يجب».", "People have to leave their homes and go somewhere safe."],
+    ["الإعصار (tornado) ريح قوية جدًا تدور بسرعة، وفي أمريكا أكثر من ١٠٠٠ إعصار كل عام.", "A tornado is a very strong wind."],
+    ["معظم الأعاصير تستمر عشر دقائق فقط لكنها تضر البيوت والأشجار. والعواصف الرملية تبدأ عادة في الصحاري.", "Sandstorms usually start in deserts."],
+  ],
+  "g8-u1-l6": [
+    ["لكل كائن حي دورة حياة: بداية ونهاية. بعضها يعيش ساعات وبعضها مئات السنين.", "Every living thing on Earth has a life cycle."],
+    ["دورة حياة الضفدع تبدأ ببيض يخرج منه شرغوف (tadpole).", "First, the eggs hatch into tadpoles."],
+    ["ينمو للضفدع الصغير أرجل، ثم يفقد الشرغوف ذيله.", "Then, the young frog grows legs. After a few weeks, it loses its tail."],
+    ["نرتّب الأحداث بكلمات: First أولاً، Then ثم، After a few weeks بعد أسابيع، Finally أخيرًا.", "Finally, it is a frog."],
+  ],
+  "g8-u1-l7": [
+    ["حيوانات كثيرة حول العالم في خطر، مثل الباندا في الصين ووحيد القرن الأبيض والغزال في أفريقيا.", "Many different animals are in danger."],
+    ["يُصطاد وحيد القرن الأبيض من أجل قرونه التي تُباع بمال كثير.", "People hunt white rhinos for their horns."],
+    ["الغزال رفيع القرن يُصطاد من أجل لحمه، وقطع الغابات يُفقد الحيوانات بيوتها وطعامها.", "Pandas are losing their homes and their food."],
+    ["نذكر السبب بـ because، ونقول ما يجب فعله بـ we need to.", "Some animals are in danger because people hunt them. To save them we need to stop."],
+  ],
+  "g8-u1-l8": [
+    ["العالم مكان خطر: فيضانات وجفاف وعواصف. لكن أكبر خطر على الحيوانات هو الإنسان.", "For many animals the biggest danger is people."],
+    ["نحن نصطاد الحيوانات ونقطع الأشجار ونلوّث الأنهار والهواء بالدخان والنفايات.", "We make the rivers and air dirty with smoke and rubbish."],
+    ["هناك عالم واحد فقط، ومن المهم أن نفكّر في البيئة من أجلنا ومن أجل كل الحيوانات.", "There is only one world."],
+    ["دورة الماء: ماء البحر والأنهار يصبح غازًا، ثم غيومًا، ثم مطرًا.", "First, water becomes a gas. Then, it makes clouds. Finally, it rains."],
+  ],
 };
 export const EXPLANATION_SEED: LessonExplanation[] = Object.entries(content).flatMap(([lesson_id, cards], lessonIndex) => cards.map(([arabic_text, english_example], index) => ({ id: `11111111-1111-4111-8111-${String(lessonIndex * 4 + index + 1).padStart(12, "0")}`, lesson_id, card_order: index + 1, arabic_text, english_example, owner_id: null, created_at: "2026-11-23T00:00:00Z" })));
 export const explanationInput = z.object({ lesson_id: z.string().min(1).max(100), cards: z.array(z.object({ card_order: z.number().int().min(1).max(4), arabic_text: z.string().trim().min(1).max(1500), english_example: z.string().trim().min(1).max(1000) })).min(3).max(4) }).refine(d => d.cards.every((c, i) => c.card_order === i + 1), "Cards must be ordered 1 to 3 or 4");

@@ -6,3 +6,5 @@
 - [x] Show a short Arabic mistake explanation followed by the correct answer.
 - [x] Add Grade 5 Unit 1 ("Back to School") 8 lessons, questions, and 4 explanation cards each (local + Cloud).- [x] Stage → grade picker for Grades 1 primary to 3 secondary (empty grades show قريباً).
 - [x] Speaking corner with guided dialogues from Grade 3 & 5 lessons, voice answers, Arabic correction and score.
+
+- [x] Grade 8 (Intermediate 2) Unit 1 Environment: lessons, cards, questions, speaking corner

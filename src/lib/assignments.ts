@@ -7,7 +7,7 @@ export const assignmentQuestion = z.object({
 }).refine(q => q.correct_index < q.options.length, "Invalid correct answer");
 export const assignmentInput = z.object({
   title: z.string().trim().min(1).max(120), kind: z.enum(["quiz", "exercise"]),
-  grade: z.union([z.literal(3), z.literal(5)]), instructions: z.string().max(2000),
+  grade: z.union([z.literal(3), z.literal(5), z.literal(8)]), instructions: z.string().max(2000),
   questions: z.array(assignmentQuestion).min(1).max(50),
 });
 export type AssignmentQuestion = z.infer<typeof assignmentQuestion>;

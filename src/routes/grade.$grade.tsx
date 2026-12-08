@@ -4,6 +4,10 @@ import { useDB } from "@/lib/store";
 import { gradeInfo } from "@/lib/grades";
 import { DIALOGUES } from "@/lib/dialogues";
 
+const UPCOMING_UNITS: Record<number, string[]> = {
+  8: ["Unit 2 - Stay Healthy", "Unit 3 - Amazing Places", "Unit 4 - School Time", "Unit 5 - Animals and Nature", "Unit 6 - The Universe", "Unit 7 - Sport and Health", "Unit 8 - Looking Back"],
+};
+
 export const Route = createFileRoute("/grade/$grade")({
   beforeLoad: ({ params }) => { if (!gradeInfo(Number(params.grade))) throw notFound(); },
   head: ({ params }) => ({ meta: [
@@ -46,6 +50,12 @@ function GradePage() {
             );
           })}
         </section>
+      ))}
+      {(UPCOMING_UNITS[Number(grade)] ?? []).map((u) => (
+        <div key={u} className="flex items-center justify-between rounded-2xl border-2 border-dashed border-border bg-muted p-4 opacity-70">
+          <span className="font-bold" dir="ltr">{u}</span>
+          <span className="text-sm font-bold text-muted-foreground">{ar ? "قريباً" : "Coming soon"}</span>
+        </div>
       ))}
     </div>
   );

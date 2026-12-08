@@ -15,6 +15,13 @@
       "when": 1795392366638,
       "tag": "0001_lesson_explanations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796733148495,
+      "tag": "0002_allow_grade_8_assignments",
+      "breakpoints": true
     }
   ]
 }

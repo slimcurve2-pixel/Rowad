@@ -2,20 +2,20 @@ import { useSyncExternalStore } from "react";
 import { EXPLANATION_SEED, type LessonExplanation } from "./explanations";
 
 // Shapes mirror future Supabase tables: lessons, questions, attempts, teachers_revenue.
-export type Lesson = { id: string; grade: 3 | 5; subject: string; unit: string; title: string };
+export type Lesson = { id: string; grade: 3 | 5 | 8; subject: string; unit: string; title: string };
 export type Question = {
-  id: string; lesson_id: string; grade: 3 | 5; subject: string; unit: string; skill: string;
+  id: string; lesson_id: string; grade: 3 | 5 | 8; subject: string; unit: string; skill: string;
   question: string; options: string[]; correct_index: number; explanation_ar: string;
 };
 export type Attempt = {
-  id: string; student_name: string; grade: 3 | 5; lesson_id: string; teacher_code: string | null;
+  id: string; student_name: string; grade: 3 | 5 | 8; lesson_id: string; teacher_code: string | null;
   answers: { question_id: string; chosen: number; correct: boolean }[]; score: number; total: number; created_at: string;
 };
 export type Teacher = { code: string; name: string; share_percent: number };
 export type Settings = { mode: "free" | "paid"; monthly_price: number; default_share: number };
 export type DB = { lessons: Lesson[]; questions: Question[]; attempts: Attempt[]; teachers: Teacher[]; settings: Settings; lesson_explanations: LessonExplanation[] };
 
-const q = (id: string, lesson_id: string, grade: 3 | 5, unit: string, skill: string, question: string, options: string[], correct_index: number, explanation_ar: string): Question =>
+const q = (id: string, lesson_id: string, grade: 3 | 5 | 8, unit: string, skill: string, question: string, options: string[], correct_index: number, explanation_ar: string): Question =>
   ({ id, lesson_id, grade, subject: "English", unit, skill, question, options, correct_index, explanation_ar });
 
 const seed: DB = {
@@ -31,6 +31,14 @@ const seed: DB = {
     { id: "g5-u1-l6", grade: 5, subject: "English", unit: "Unit 1 - Back to School", title: "Lesson 6 - Sukkar Part 2 & Asking with 'Can'" },
     { id: "g5-u1-l7", grade: 5, subject: "English", unit: "Unit 1 - Back to School", title: "Lesson 7 - Sudan Independence Day 1956" },
     { id: "g5-u1-l8", grade: 5, subject: "English", unit: "Unit 1 - Back to School", title: "Lesson 8 - Unit 1 Revision" },
+    { id: "g8-u1-l1", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 1 - Drought" },
+    { id: "g8-u1-l2", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 2 - Forests, Deserts and Mountains" },
+    { id: "g8-u1-l3", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 3 - A Clean Environment" },
+    { id: "g8-u1-l4", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 4 - Protect the Environment" },
+    { id: "g8-u1-l5", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 5 - Forest Fires, Tornadoes and Sandstorms" },
+    { id: "g8-u1-l6", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 6 - Life Cycles" },
+    { id: "g8-u1-l7", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 7 - Animals in Danger" },
+    { id: "g8-u1-l8", grade: 8, subject: "English", unit: "Unit 1 - Environment", title: "Lesson 8 - The World (Revision)" },
     { id: "g5-u2", grade: 5, subject: "English", unit: "Unit 2 - Daily Routines", title: "Present simple" },
     { id: "g5-u3", grade: 5, subject: "English", unit: "Unit 3 - Food", title: "Countable & uncountable" },
   ],
@@ -99,6 +107,54 @@ const seed: DB = {
     q("g5u1l8-4", "g5-u1-l8", 5, "Unit 1 - Back to School", "Reading", "Where does an ostrich live and how much does it weigh?", ["In the sea, 5kg", "In deserts, 60kg", "In trees, 10kg", "In rivers, 100kg"], 1, "تعيش النعامة في الصحاري (deserts) وتزن نحو ٦٠ كيلوغرامًا (60kg)."),
     q("g5u1l8-5", "g5-u1-l8", 5, "Unit 1 - Back to School", "Reading", "What colour is an ostrich, and how wide are its wings?", ["Green and red, 1m", "Black and white, 2m", "Blue and yellow, 5m", "Brown and orange, 50cm"], 1, "لون النعامة أسود وأبيض (black and white) وطول جناحيها متران (2m)."),
     q("g5u1l8-6", "g5-u1-l8", 5, "Unit 1 - Back to School", "Spelling", "Choose the correct spelling of the animal in Unit 1:", ["crocodyle", "crocodile", "crocadile", "krokodile"], 1, "التهجئة الصحيحة لكلمة تمساح هي crocodile."),
+    q("g8u1l1-1", "g8-u1-l1", 8, "Unit 1 - Environment", "Reading", "In 1984 in Sudan, there wasn't any ______ for many years.", ["food", "rain", "sand", "wind"], 1, "قالت السيدة خديجة إنه لم يكن هناك مطر (rain) لسنوات عديدة، وهذا هو الجفاف."),
+    q("g8u1l1-2", "g8-u1-l1", 8, "Unit 1 - Environment", "Grammar", "There's not ______ rain, so the plants are dying.", ["too", "enough", "much too", "many"], 1, "نستخدم not enough بمعنى «غير كافٍ» قبل الاسم: not enough rain."),
+    q("g8u1l1-3", "g8-u1-l1", 8, "Unit 1 - Environment", "Grammar", "It's ______ hot to play outside at midday.", ["enough", "too", "too much", "many"], 1, "نستخدم too قبل الصفة (hot) بمعنى «أكثر من اللازم». too much تأتي قبل الاسم."),
+    q("g8u1l1-4", "g8-u1-l1", 8, "Unit 1 - Environment", "Grammar", "There's ______ rain and the river floods the farms.", ["too much", "too many", "enough not", "too"], 0, "المطر اسم غير معدود فنقول too much rain، وtoo many للأسماء المعدودة."),
+    q("g8u1l1-5", "g8-u1-l1", 8, "Unit 1 - Environment", "Reading", "When does Khartoum usually have rain?", ["From January to March", "From July to September", "All year", "Never"], 1, "في النص: الخرطوم عادة تمطر من يوليو إلى سبتمبر (from July to September)."),
+    q("g8u1l1-6", "g8-u1-l1", 8, "Unit 1 - Environment", "Vocabulary", "What are sandstorms called in Sudan?", ["floods", "tornadoes", "haboobs", "droughts"], 2, "العواصف الرملية في السودان تُسمّى الهبوب (haboobs)."),
+    q("g8u1l2-1", "g8-u1-l2", 8, "Unit 1 - Environment", "Reading", "What is the biggest desert in the world?", ["The Atlas", "The Sahara", "Kilimanjaro", "The Nile"], 1, "أكبر صحراء في العالم هي الصحراء الكبرى (The Sahara Desert)."),
+    q("g8u1l2-2", "g8-u1-l2", 8, "Unit 1 - Environment", "Grammar", "Mount Kilimanjaro is ______ mountain in Africa.", ["the higher", "the highest", "most high", "the more high"], 1, "صيغة التفضيل العليا من high هي the highest بإضافة est."),
+    q("g8u1l2-3", "g8-u1-l2", 8, "Unit 1 - Environment", "Grammar", "The Sahara is ______ desert in the world.", ["the bigest", "the biggest", "the most big", "bigger"], 1, "في big نضاعف حرف g ثم نضيف est: the biggest."),
+    q("g8u1l2-4", "g8-u1-l2", 8, "Unit 1 - Environment", "Grammar", "This is ______ book in the library.", ["the goodest", "the best", "the most good", "better"], 1, "good فعل شاذ في التفضيل: good → better → the best."),
+    q("g8u1l2-5", "g8-u1-l2", 8, "Unit 1 - Environment", "Grammar", "The Atacama is ______ desert in the world.", ["the dryest", "the driest", "the most dry", "drier"], 1, "في dry نحوّل y إلى i ثم نضيف est: the driest."),
+    q("g8u1l2-6", "g8-u1-l2", 8, "Unit 1 - Environment", "Reading", "Why do we need trees?", ["They give us oxygen, food and medicines", "They make sandstorms", "They make the rivers dirty", "They stop the rain"], 0, "في النص: الأشجار تعطينا الأكسجين والغذاء والأدوية (oxygen, food and medicines)."),
+    q("g8u1l3-1", "g8-u1-l3", 8, "Unit 1 - Environment", "Reading", "When is World Environment Day?", ["On the 1st of January", "On the 5th of June", "On the 5th of July", "Every Friday"], 1, "يوم البيئة العالمي في الخامس من يونيو (the 5th of June)."),
+    q("g8u1l3-2", "g8-u1-l3", 8, "Unit 1 - Environment", "Reading", "Who wants to make Sudan cleaner?", ["The Sudanese Environment Society", "The football team", "The Sahara people", "Mrs Khadija's cat"], 0, "الجمعية السودانية للبيئة (The Sudanese Environment Society) هي التي تدعو لنظافة السودان."),
+    q("g8u1l3-3", "g8-u1-l3", 8, "Unit 1 - Environment", "Reading", "Where is the meeting?", ["In Port Sudan", "In Souq Omdurman", "At the school", "In El Fashir"], 1, "الاجتماع في سوق أم درمان (Souq Omdurman) الساعة التاسعة صباحًا."),
+    q("g8u1l3-4", "g8-u1-l3", 8, "Unit 1 - Environment", "Reading", "Why is a clean environment important?", ["It makes us ill", "It protects us from diseases", "It makes more rubbish", "It stops the rain"], 1, "البيئة النظيفة تحمينا من الأمراض (protects us from diseases) فنعيش حياة أصح."),
+    q("g8u1l3-5", "g8-u1-l3", 8, "Unit 1 - Environment", "Grammar", "Choose the correct suggestion:", ["Let's to clean the town!", "Let's clean the town!", "Let's cleaning the town!", "Let clean the town!"], 1, "بعد Let's يأتي الفعل في صورته الأساسية بدون to: Let's clean."),
+    q("g8u1l3-6", "g8-u1-l3", 8, "Unit 1 - Environment", "Vocabulary", "'Tidy up' means:", ["make dirty", "make clean and neat", "cut down", "burn"], 1, "tidy up تعني يرتّب وينظّف المكان."),
+    q("g8u1l4-1", "g8-u1-l4", 8, "Unit 1 - Environment", "Reading", "True or false: The smoke from wood fires makes people ill.", ["True", "False"], 0, "صحيح؛ دخان حرق الخشب يسبب المرض للناس، لذلك تُستخدم مواقد الطاقة الشمسية."),
+    q("g8u1l4-2", "g8-u1-l4", 8, "Unit 1 - Environment", "Reading", "True or false: Everyone in Jordan has enough water.", ["True", "False"], 1, "خطأ؛ ليس لدى الجميع في الأردن ماء كافٍ، وبعض الناس يمشون مسافة طويلة لجلب الماء."),
+    q("g8u1l4-3", "g8-u1-l4", 8, "Unit 1 - Environment", "Reading", "In Bangladesh lots of people use ______ to cook food.", ["wood fires only", "solar cookers", "haboobs", "rubbish"], 1, "في بنغلاديش يستخدم كثيرون المواقد الشمسية (solar cookers) للطهي."),
+    q("g8u1l4-4", "g8-u1-l4", 8, "Unit 1 - Environment", "Reading", "True or false: There is too much recycling.", ["True", "False"], 1, "خطأ؛ المشكلة أن إعادة التدوير قليلة وليست كثيرة."),
+    q("g8u1l4-5", "g8-u1-l4", 8, "Unit 1 - Environment", "Speaking", "How can we protect the environment?", ["We can recycle our rubbish.", "We can burn the forests.", "We can make the river dirty.", "We can hunt animals."], 0, "نحمي البيئة بإعادة تدوير النفايات (recycle our rubbish)."),
+    q("g8u1l4-6", "g8-u1-l4", 8, "Unit 1 - Environment", "Vocabulary", "'Recycle' means:", ["throw away", "use again after changing it", "burn", "buy new"], 1, "recycle تعني إعادة تدوير الشيء لاستخدامه مرة أخرى."),
+    q("g8u1l5-1", "g8-u1-l5", 8, "Unit 1 - Environment", "Reading", "Forest fires are sometimes started by ______.", ["rain", "lightning", "snow", "frogs"], 1, "قد يبدأ حريق الغابات بسبب البرق (lightning) عندما يضرب شجرة."),
+    q("g8u1l5-2", "g8-u1-l5", 8, "Unit 1 - Environment", "Reading", "What is a tornado?", ["A very strong wind", "A big river", "A dry desert", "A kind of tree"], 0, "الإعصار (tornado) هو ريح قوية جدًا تدور بسرعة."),
+    q("g8u1l5-3", "g8-u1-l5", 8, "Unit 1 - Environment", "Reading", "How many tornadoes are there in the USA every year?", ["About 10", "About 100", "More than 1,000", "None"], 2, "في أمريكا أكثر من ١٠٠٠ إعصار كل عام (more than 1,000)."),
+    q("g8u1l5-4", "g8-u1-l5", 8, "Unit 1 - Environment", "Reading", "How long do most tornadoes last?", ["About ten minutes", "Ten days", "A year", "Hundreds of years"], 0, "معظم الأعاصير تستمر نحو عشر دقائق فقط، لكنها تسبب أضرارًا كبيرة."),
+    q("g8u1l5-5", "g8-u1-l5", 8, "Unit 1 - Environment", "Grammar", "People ______ leave their homes when the fire is near the town.", ["has to", "have to", "having to", "to have"], 1, "مع people (جمع) نستخدم have to بمعنى «يجب عليهم»."),
+    q("g8u1l5-6", "g8-u1-l5", 8, "Unit 1 - Environment", "Speaking", "Where do sandstorms usually start?", ["In deserts", "In the sea", "In forests", "In snow"], 0, "العواصف الرملية تبدأ عادة في الصحاري (in deserts)."),
+    q("g8u1l6-1", "g8-u1-l6", 8, "Unit 1 - Environment", "Reading", "Every living thing has a life cycle: a beginning and an ______.", ["egg", "end", "tail", "water"], 1, "دورة الحياة لها بداية ونهاية (an end)."),
+    q("g8u1l6-2", "g8-u1-l6", 8, "Unit 1 - Environment", "Sequencing", "What happens first in a frog's life cycle?", ["The frog jumps", "There are eggs", "The tadpole loses its tail", "It grows legs"], 1, "أولاً (First) يكون بيضًا، ثم يخرج منه الشرغوف."),
+    q("g8u1l6-3", "g8-u1-l6", 8, "Unit 1 - Environment", "Sequencing", "What comes out of the frog eggs?", ["A tadpole", "A bird", "A young frog with legs", "A fish"], 0, "يخرج من بيض الضفدع الشرغوف (tadpole)."),
+    q("g8u1l6-4", "g8-u1-l6", 8, "Unit 1 - Environment", "Sequencing", "After the young frog grows legs, ______.", ["it lays eggs again at once", "the tadpole loses its tail", "it becomes an egg", "it grows a tail"], 1, "بعد نمو الأرجل يفقد الشرغوف ذيله (loses its tail) ثم يصبح ضفدعًا."),
+    q("g8u1l6-5", "g8-u1-l6", 8, "Unit 1 - Environment", "Grammar", "Choose the last sequencing word: '______, it is a frog.'", ["First", "Then", "Finally", "After"], 2, "Finally تعني «أخيرًا» وتأتي في آخر خطوة."),
+    q("g8u1l6-6", "g8-u1-l6", 8, "Unit 1 - Environment", "Vocabulary", "Some animals live for only a few ______.", ["hours", "years old", "metres", "degrees"], 0, "بعض الكائنات تعيش ساعات قليلة فقط (a few hours)."),
+    q("g8u1l7-1", "g8-u1-l7", 8, "Unit 1 - Environment", "Reading", "Why do people hunt white rhinos?", ["For their horns", "For their meat only", "For their eggs", "For fun only"], 0, "يُصطاد وحيد القرن الأبيض من أجل قرونه (horns) التي تُباع بمال كثير."),
+    q("g8u1l7-2", "g8-u1-l7", 8, "Unit 1 - Environment", "Reading", "The slender-horned gazelle is hunted for its ______.", ["horns", "meat", "eggs", "wool"], 1, "الغزال رفيع القرن يُصطاد من أجل لحمه (meat) وليس قرونه."),
+    q("g8u1l7-3", "g8-u1-l7", 8, "Unit 1 - Environment", "Reading", "Which animal in China is in danger?", ["The camel", "The panda", "The crocodile", "The ostrich"], 1, "الباندا (pandas) في الصين مهددة بالخطر."),
+    q("g8u1l7-4", "g8-u1-l7", 8, "Unit 1 - Environment", "Reading", "Why are pandas losing their homes?", ["People are cutting down forests", "There is too much snow", "They don't like bamboo", "Tornadoes"], 0, "قطع الغابات (cutting down the forests) يجعل الحيوانات تفقد بيوتها وطعامها."),
+    q("g8u1l7-5", "g8-u1-l7", 8, "Unit 1 - Environment", "Grammar", "Some animals are in danger ______ people hunt them.", ["but", "because", "so", "then"], 1, "نستخدم because لذكر السبب: لأن الناس يصطادونها."),
+    q("g8u1l7-6", "g8-u1-l7", 8, "Unit 1 - Environment", "Speaking", "To save these animals we need to ______.", ["stop cutting down forests", "hunt more animals", "sell more horns", "build more roads"], 0, "لحماية الحيوانات يجب أن نتوقف عن قطع الغابات."),
+    q("g8u1l8-1", "g8-u1-l8", 8, "Unit 1 - Environment", "Reading", "For many animals, the biggest danger is ______.", ["rain", "people", "snow", "the sun"], 1, "في النص: أكبر خطر على كثير من الحيوانات هو الإنسان (people)."),
+    q("g8u1l8-2", "g8-u1-l8", 8, "Unit 1 - Environment", "Reading", "What is the best title for the text?", ["The danger of people", "My holiday", "Football games", "Our timetable"], 0, "النص يتحدث عن خطر الإنسان على البيئة، فالعنوان الأنسب The danger of people."),
+    q("g8u1l8-3", "g8-u1-l8", 8, "Unit 1 - Environment", "Sequencing", "In the water cycle, water from the sea and rivers first becomes ______.", ["a type of gas", "rain", "clouds", "ice"], 0, "أولاً يتبخر الماء ويصبح نوعًا من الغاز (a type of gas)، ثم غيومًا، ثم مطرًا."),
+    q("g8u1l8-4", "g8-u1-l8", 8, "Unit 1 - Environment", "Sequencing", "After the clouds, what comes next in the water cycle?", ["Rain", "Gas", "The sea dries", "Sand"], 0, "بعد تكوّن الغيوم (clouds) ينزل المطر (rain)."),
+    q("g8u1l8-5", "g8-u1-l8", 8, "Unit 1 - Environment", "Grammar", "Floods, droughts and storms ______ all around the world.", ["happens", "happen", "happening", "is happen"], 1, "الفاعل جمع فيأتي الفعل بدون s: happen."),
+    q("g8u1l8-6", "g8-u1-l8", 8, "Unit 1 - Environment", "Spelling", "Choose the correct spelling:", ["envirment", "environment", "enviroment", "envyronment"], 1, "التهجئة الصحيحة: environment (البيئة)."),
     q("q6", "g5-u2", 5, "Unit 2 - Daily Routines", "Grammar", "She ______ to school every morning.", ["go", "goes", "going", "gone"], 1, "مع الضمير المفرد She في المضارع البسيط نضيف (es) للفعل الأساسي ليصبح goes."),
     q("q7", "g5-u2", 5, "Unit 2 - Daily Routines", "Grammar", "They ______ breakfast at 7 o'clock.", ["has", "having", "have", "had to"], 2, "مع الجمع They لا نضيف s للفعل، فنقول have."),
     q("q8", "g5-u2", 5, "Unit 2 - Daily Routines", "Vocabulary", "I brush my ______ before bed.", ["teeth", "shoes", "books", "hair cut"], 0, "نُفرّش الأسنان = brush my teeth."),
@@ -110,8 +166,8 @@ const seed: DB = {
   settings: { mode: "free", monthly_price: 3, default_share: 25 },
 };
 
-const KEY = "eng-primary-db-v3";
-const PREV_KEY = "eng-primary-db-v2";
+const KEY = "eng-primary-db-v4";
+const PREV_KEY = "eng-primary-db-v3";
 let db: DB = seed;
 let loaded = false;
 const listeners = new Set<() => void>();
