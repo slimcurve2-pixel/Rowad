@@ -8,3 +8,5 @@
 - [x] Speaking corner with guided dialogues from Grade 3 & 5 lessons, voice answers, Arabic correction and score.
 
 - [x] Grade 8 (Intermediate 2) Unit 1 Environment: lessons, cards, questions, speaking corner
+
+- [x] Free conversation for Grade 5+ with daily limit, written + spoken corrections

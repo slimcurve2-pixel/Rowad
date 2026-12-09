@@ -5,6 +5,9 @@ import { useI18n } from "@/lib/i18n";
 import { gradeInfo } from "@/lib/grades";
 import { DIALOGUES, scoreSpeech, feedbackAr, type Dialogue } from "@/lib/dialogues";
 import { LearningTools } from "@/components/LearningTools";
+import { FreeTalk } from "@/components/FreeTalk";
+import { freeTalkAllowedGrade } from "@/lib/free-talk";
+import { streamSpeech } from "@/lib/stream-speech";
 
 export const Route = createFileRoute("/speak/$grade")({
   beforeLoad: ({ params }) => { if (!gradeInfo(Number(params.grade))) throw notFound(); },
@@ -26,11 +29,16 @@ function SpeakPage() {
   const ar = lang === "ar";
   const list = DIALOGUES.filter((d) => d.grade === Number(grade));
   const [active, setActive] = useState<Dialogue | null>(null);
+  const [free, setFree] = useState(false);
   return (
     <div className="space-y-5">
       <Link to="/grade/$grade" params={{ grade }} className="text-sm font-bold text-primary">← {ar ? "رجوع" : "Back"}</Link>
       <h1 className="font-display text-3xl font-extrabold">🎤 {ar ? "ركن المحادثة" : "Speaking corner"}</h1>
-      {active ? <Talk key={active.id} d={active} onExit={() => setActive(null)} /> : <>
+      {free ? <FreeTalk grade={Number(grade)} onExit={() => setFree(false)} /> : active ? <Talk key={active.id} d={active} onExit={() => setActive(null)} /> : <>
+        {freeTalkAllowedGrade(Number(grade)) && <button onClick={() => setFree(true)} className="flex w-full items-center justify-between rounded-2xl bg-primary p-5 text-start text-primary-foreground">
+          <div><div className="text-xl font-extrabold">🗣️ {ar ? "محادثة حرة" : "Free conversation"}</div><div className="text-sm opacity-90">{ar ? "تحدّث بحرية مع صديق ذكي، 5 دقائق يوميًا" : "Talk freely with a smart friend, 5 minutes a day"}</div></div>
+          <span className="rounded-full bg-background px-4 py-1.5 text-sm font-bold text-primary">{ar ? "ابدأ" : "Start"}</span>
+        </button>}
         <p className="text-muted-foreground">{ar ? "اختر موقفًا من دروسك وتحدّث بالإنجليزية" : "Pick a situation from your lessons and speak English"}</p>
         {!list.length && <p className="rounded-2xl border-2 border-dashed border-border p-6 text-center font-bold">{ar ? "قريباً" : "Coming soon"}</p>}
         {list.map((d) => (
@@ -66,7 +74,12 @@ function Talk({ d, onExit }: { d: Dialogue; onExit: () => void }) {
     r.onend = () => setListening(false);
     setListening(true); setChecked(null); r.start();
   }
-  function check(text = said) { if (turn) setChecked(scoreSpeech(text, turn.expected)); }
+  function check(text = said) {
+    if (!turn) return;
+    const r = scoreSpeech(text, turn.expected);
+    setChecked(r);
+    if (r.score < 85) streamSpeech("/api/public/speech", turn.expected).catch(() => {});
+  }
   function next() {
     if (!checked) return;
     setScores([...scores, checked.score]); setI(i + 1); setSaid(""); setChecked(null);
@@ -107,6 +120,8 @@ function Talk({ d, onExit }: { d: Dialogue; onExit: () => void }) {
       <p>{feedbackAr(checked.score)}</p>
       {checked.missing.length > 0 && <p>{ar ? "كلمات تحتاج تدريبًا" : "Words to practise"}: <b dir="ltr">{checked.missing.join(", ")}</b></p>}
       <p>{ar ? "الجملة الصحيحة" : "Correct sentence"}: <b dir="ltr">{turn.expected}</b></p>
+      <p className="text-sm">{ar ? "استمع للجملة الصحيحة وكرّرها:" : "Listen to the correct sentence and repeat it:"}</p>
+      <LearningTools text={turn.expected} />
       <div className="flex gap-2">
         <button onClick={record} className="flex-1 rounded-xl border-2 border-border bg-card p-3 font-bold">{ar ? "أعد المحاولة" : "Try again"}</button>
         <button onClick={next} className="flex-1 rounded-xl bg-primary p-3 font-bold text-primary-foreground">{ar ? "التالي" : "Next"}</button>

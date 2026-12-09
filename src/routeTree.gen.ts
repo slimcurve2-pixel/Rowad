@@ -16,6 +16,7 @@ import { Route as GradeGradeRouteImport } from './routes/grade.$grade'
 import { Route as QuizLessonIdRouteImport } from './routes/quiz.$lessonId'
 import { Route as SpeakGradeRouteImport } from './routes/speak.$grade'
 import { Route as ApiPublicSpeechRouteImport } from './routes/api/public/speech'
+import { Route as ApiPublicTalkRouteImport } from './routes/api/public/talk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ApiPublicSpeechRoute = ApiPublicSpeechRouteImport.update({
   path: '/api/public/speech',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTalkRoute = ApiPublicTalkRouteImport.update({
+  id: '/api/public/talk',
+  path: '/api/public/talk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/quiz/$lessonId': typeof QuizLessonIdRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
+  '/api/public/talk': typeof ApiPublicTalkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/quiz/$lessonId': typeof QuizLessonIdRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
+  '/api/public/talk': typeof ApiPublicTalkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/quiz/$lessonId': typeof QuizLessonIdRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
+  '/api/public/talk': typeof ApiPublicTalkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/quiz/$lessonId'
     | '/speak/$grade'
     | '/api/public/speech'
+    | '/api/public/talk'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/quiz/$lessonId'
     | '/speak/$grade'
     | '/api/public/speech'
+    | '/api/public/talk'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/quiz/$lessonId'
     | '/speak/$grade'
     | '/api/public/speech'
+    | '/api/public/talk'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   QuizLessonIdRoute: typeof QuizLessonIdRoute
   SpeakGradeRoute: typeof SpeakGradeRoute
   ApiPublicSpeechRoute: typeof ApiPublicSpeechRoute
+  ApiPublicTalkRoute: typeof ApiPublicTalkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSpeechRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/talk': {
+      id: '/api/public/talk'
+      path: '/api/public/talk'
+      fullPath: '/api/public/talk'
+      preLoaderRoute: typeof ApiPublicTalkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizLessonIdRoute: QuizLessonIdRoute,
   SpeakGradeRoute: SpeakGradeRoute,
   ApiPublicSpeechRoute: ApiPublicSpeechRoute,
+  ApiPublicTalkRoute: ApiPublicTalkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
