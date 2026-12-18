@@ -148,7 +148,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      read_lesson_explanation_cards: {
+        Args: { p_lesson_id: string }
+        Returns: {
+          arabic_text: string
+          card_order: number
+          english_example: string
+          id: string
+          lesson_id: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

@@ -32,6 +32,7 @@ use the editor.
 - Keep existing practice data local; teacher assignments and submissions use Cloud with owner-scoped authenticated functions and random share-token student access, so results reach teachers across devices without exposing other students.
 - Stream pronunciation through the server speech route and PCM player; keep gateway credentials server-only and persist access blocks to prevent repeated denied synthesis.
 - Store lesson explanation cards in Cloud and mirror them in the existing local store; load prewritten ordered cards before quiz questions and save teacher edits through authenticated RLS-scoped functions, avoiding per-visit AI generation.
+- Public explanation reads use the lesson-scoped read_lesson_explanation_cards function, excluding ownership metadata; direct table reads and teacher edits remain RLS-protected.
 - Keep subject identifiers on lessons and questions independent from the app brand, so adding school subjects does not require changing learning or assignment data shapes.
 - Grades 1–12 are listed from src/lib/grades.ts (UI only); lesson data types stay 3|5 until content for other grades is added. Speaking-corner dialogues live in src/lib/dialogues.ts and use browser speech recognition (free, no server cost) with typed fallback.
 - Free conversation (Grade 5+) goes through /api/public/talk with the AI gateway SDK and strict JSON corrections; the daily minute limit and paid-plan gate live in src/lib/free-talk.ts so subscriptions can switch it on later.

@@ -22,6 +22,13 @@
       "when": 1796733148495,
       "tag": "0002_allow_grade_8_assignments",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797581532169,
+      "tag": "0003_protect_explanation_records_keep_public_content",
+      "breakpoints": true
     }
   ]
 }

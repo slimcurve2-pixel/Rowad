@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { EXPLANATION_SEED, explanationInput, explanationStage } from "@/lib/explanations";
+import { EXPLANATION_SEED, explanationInput, explanationStage, publicExplanationCards } from "@/lib/explanations";
 import { getSeedDB } from "@/lib/store";
 describe("Lesson explanation rules", () => {
+  it("keeps public learning content without exposing teacher ownership or creation metadata", () => {
+    const card = EXPLANATION_SEED[0]!;
+    const rows = publicExplanationCards([{ ...card, owner_id: "22222222-2222-4222-8222-222222222222", created_at: "2026-12-18T08:00:00Z", private_note: "not public" }]);
+    expect(rows).toEqual([{ id: card.id, lesson_id: card.lesson_id, card_order: card.card_order, arabic_text: card.arabic_text, english_example: card.english_example, owner_id: null, created_at: "" }]);
+  });
   it("provides 4 ordered cards and Arabic-explained questions for every seeded lesson including Grade 5 Unit 1", () => {
     const db = getSeedDB();
     const g5u1 = ["g5-u1-l1", "g5-u1-l2", "g5-u1-l3", "g5-u1-l4", "g5-u1-l5", "g5-u1-l6", "g5-u1-l7", "g5-u1-l8"];

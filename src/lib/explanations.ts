@@ -1,5 +1,10 @@
 import { z } from "zod";
 export type LessonExplanation = { id: string; lesson_id: string; card_order: number; arabic_text: string; english_example: string; owner_id: string | null; created_at: string };
+const publicCard = z.object({ id: z.string().uuid(), lesson_id: z.string(), card_order: z.number().int(), arabic_text: z.string(), english_example: z.string() });
+/** Keep the local card shape without disclosing teacher metadata to students. */
+export function publicExplanationCards(rows: unknown): LessonExplanation[] {
+  return z.array(publicCard).parse(rows).map(card => ({ ...card, owner_id: null, created_at: "" }));
+}
 const content: Record<string, [string, string][]> = {
   "g3-u1-l1": [
     ["نحيّي زملاءنا في الصباح بقول صباح الخير. كلمة class تعني الفصل أو تلاميذ الفصل.", "Good morning, class."],
