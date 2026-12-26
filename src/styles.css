@@ -159,3 +159,11 @@
 }
 
 body { font-family: var(--font-sans); }
+
+/* Hand-built story stage; never moves until the learner starts narration. */
+.lesson-theatre { border-bottom: 6px solid var(--border); }
+.is-speaking .paper-friend { animation: story-sway 1.8s ease-in-out infinite alternate; }
+.is-speaking .scene-object { animation: story-rise 2.4s ease-in-out infinite alternate; }
+@keyframes story-sway { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-5px); } }
+@keyframes story-rise { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .is-speaking .paper-friend, .is-speaking .scene-object { animation: none; } }

@@ -3,6 +3,8 @@ import { useI18n } from "@/lib/i18n";
 import { useDB } from "@/lib/store";
 import { gradeInfo } from "@/lib/grades";
 import { DIALOGUES } from "@/lib/dialogues";
+import { PictureGame } from "@/components/PictureGame";
+import { pictureGameAllowed } from "@/lib/interactive-learning";
 
 const UPCOMING_UNITS: Record<number, string[]> = {
   8: ["Unit 2 - Stay Healthy", "Unit 3 - Amazing Places", "Unit 4 - School Time", "Unit 5 - Animals and Nature", "Unit 6 - The Universe", "Unit 7 - Sport and Health", "Unit 8 - Looking Back"],
@@ -34,6 +36,7 @@ function GradePage() {
       <Link to="/" className="text-sm font-bold text-primary">← {t("back")}</Link>
       <h1 className="font-display text-3xl font-extrabold">{t("grade")} {info ? (ar ? info.ar : info.en) : grade}</h1>
       <p className="text-xl font-bold text-primary">{t("subject")}</p>
+      {pictureGameAllowed(Number(grade)) && <PictureGame />}
       {!lessons.length && <div className="rounded-2xl border-2 border-dashed border-border p-6 text-center text-lg font-bold text-muted-foreground">{ar ? "دروس هذا الصف قريباً ⏳" : "Lessons for this grade are coming soon ⏳"}</div>}
       {hasTalk && <Link to="/speak/$grade" params={{ grade }} className="block rounded-2xl bg-secondary p-4 text-center text-lg font-extrabold text-secondary-foreground">🎤 {ar ? "ركن المحادثة" : "Speaking corner"}</Link>}
       {units.map((u) => (

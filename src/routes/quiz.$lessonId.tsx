@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useI18n } from "@/lib/i18n";
 import { update, uid, useDB, type Attempt } from "@/lib/store";
 import { LearningTools } from "@/components/LearningTools";
+import { LessonScene } from "@/components/LessonScene";
 import { Button } from "@/components/ui/button";
 import { explanationsQuery } from "@/lib/explanations-query";
 import { explanationStage } from "@/lib/explanations";
@@ -49,7 +50,7 @@ function Quiz() {
       <Link to="/grade/$grade" params={{ grade: String(lesson.grade) }} className="text-sm font-bold text-primary">← {t("back")}</Link>
       <h1 className="font-display text-2xl font-extrabold" dir="ltr">{lesson.title}</h1>
       <p className="text-muted-foreground">{qs.length} {t("questions")}</p>
-      <input className="w-full rounded-xl border-2 border-input bg-card p-3" placeholder={t("yourName")} value={name} onChange={(e) => setName(e.target.value)} />
+      <input aria-label={t("yourName")} className="w-full rounded-xl border-2 border-input bg-card p-3" placeholder={t("yourName")} value={name} onChange={(e) => setName(e.target.value)} />
       <input className="w-full rounded-xl border-2 border-input bg-card p-3" placeholder={t("teacherCode")} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} dir="ltr" />
       <Button disabled={!name.trim() || !qs.length} onClick={() => { setStarted(true); setStage(explanationCards.length ? "explanation" : "questions"); }} className="h-14 w-full rounded-2xl text-lg font-bold">{t("start")}</Button>
     </div>
@@ -59,11 +60,7 @@ function Quiz() {
   if (stage === "explanation" && explanation) return <div className="space-y-6">
     <h1 className="text-2xl font-extrabold" dir="ltr">{lesson.title}</h1>
     <p className="text-sm font-bold text-muted-foreground">{ar ? "نتعلّم أولًا" : "Learn first"} · {cardIndex + 1}/{explanationCards.length}</p>
-    <article className="space-y-6 rounded-2xl border-2 border-border bg-card p-6">
-      <p dir="rtl" className="text-2xl font-bold leading-relaxed">{explanation.arabic_text}</p>
-      <p dir="ltr" className="break-words text-2xl font-bold leading-relaxed text-primary">{explanation.english_example}</p>
-      <LearningTools key={explanation.id} text={explanation.english_example} />
-    </article>
+    <LessonScene key={explanation.id} card={explanation} />
     <Button className="h-14 w-full rounded-2xl text-lg font-bold" onClick={() => { if (explanationStage(cardIndex, explanationCards.length) === "questions") setStage("questions"); else setCardIndex(cardIndex + 1); }}>{cardIndex + 1 === explanationCards.length ? (ar ? "ابدأ الأسئلة" : "Start questions") : t("next")}</Button>
   </div>;
 
