@@ -1,3 +1,4 @@
-- [x] Add narrated interactive story scenes, vocabulary meanings and grammar to all current explanation cards.
-- [x] Add the gentle touch-picture game for Grades 1–3 without changing existing quizzes.
-- [x] Verify playback controls with simulated audio, learning activities, existing tests and package compatibility.
+- [ ] Expand bilingual stories and grammar examples for all 20 current lessons without overwriting teacher cards.
+- [ ] Provide complete translations of the 80 prewritten cards and whole-lesson vocabulary.
+- [ ] Make detailed explanations and the Grades 1–3 picture game visible in the student lesson path.
+- [ ] Verify all lesson guides, picture activity, existing quiz transitions, tests and preview.

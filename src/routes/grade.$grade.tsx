@@ -47,7 +47,7 @@ function GradePage() {
             return (
               <Link key={l.id} to="/quiz/$lessonId" params={{ lessonId: l.id }}
                 className="flex items-center justify-between rounded-2xl border-2 border-border bg-card p-4 shadow-sm active:scale-[.99]">
-                <div dir="ltr"><div className="font-bold">{l.title}</div><div className="text-sm text-muted-foreground">{n} {t("questions")}</div></div>
+                <div className="min-w-0"><div dir="ltr" className="font-bold">{l.title}</div><div className="text-sm text-muted-foreground">{ar?"شرح قصصي مفصل • ترجمة • قواعد ومعاني الكلمات":"Detailed story • translation • grammar and vocabulary"}</div><div className="text-sm text-muted-foreground">{n} {t("questions")}</div></div>
                 <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground">{t("start")}</span>
               </Link>
             );

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { useDB } from "@/lib/store";
 import { STAGES } from "@/lib/grades";
+import { pictureGameAllowed } from "@/lib/interactive-learning";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -49,7 +50,8 @@ function Index() {
                 className={`rounded-3xl border-b-8 p-5 text-center transition active:translate-y-1 ${!n ? "border-border bg-muted opacity-70" : i % 2 ? "border-destructive/40 bg-destructive/10" : "border-accent-foreground/20 bg-accent"}`}>
                 <div className="text-sm font-bold opacity-70">{ar ? "الصف" : "Grade"}</div>
                 <div className="font-display text-lg font-extrabold">{ar ? g.ar : g.en}</div>
-                <div className="text-sm">{n ? `${n} ${t("lessons")}` : (ar ? "قريباً" : "Coming soon")}</div>
+                <div className="text-sm">{n ? `${n} ${t("lessons")}` : (ar ? "الدروس قريباً" : "Lessons coming soon")}</div>
+                {pictureGameAllowed(g.n)&&<div className="mt-2 rounded-full bg-card px-2 py-1 text-sm font-bold text-primary">{ar?"لعبة المس الصورة متاحة":"Touch the picture available"}</div>}
               </Link>
             );
           })}
