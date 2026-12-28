@@ -1,4 +1,8 @@
-- [ ] Expand bilingual stories and grammar examples for all 20 current lessons without overwriting teacher cards.
-- [ ] Provide complete translations of the 80 prewritten cards and whole-lesson vocabulary.
-- [ ] Make detailed explanations and the Grades 1–3 picture game visible in the student lesson path.
-- [ ] Verify all lesson guides, picture activity, existing quiz transitions, tests and preview.
+- [x] 0. Recheck the requested critical RLS finding; the latest security scan reports no open issue.
+- [ ] 1. Add lesson stars, unit badges and a consecutive-day streak.
+- [ ] 2. Make the Rowad companion gain outfits as the student progresses.
+- [ ] 3. Add a weekly class challenge with teacher join codes and nickname-only rankings.
+- [ ] 4. Review mistaken questions after one day and again after one week.
+- [ ] 5. Add flippable picture word cards with pronunciation.
+- [ ] 6. Create a weekly parent report that opens in WhatsApp for manual sending.
+- [ ] 7. Verify the new student and teacher flows, existing quizzes, tests and preview.

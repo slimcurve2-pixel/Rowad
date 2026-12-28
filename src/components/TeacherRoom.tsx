@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { listAssignments, createAssignment, setAssignmentActive } from "@/lib/assignments.functions";
+import { TeacherChallenges } from "@/components/TeacherChallenges";
 
 export function TeacherRoom() {
   const { lang } = useI18n(); const ar = lang === "ar"; const db = useDB();
@@ -38,6 +39,7 @@ export function TeacherRoom() {
       <Button className="w-full" type="submit" disabled={!title.trim() || !selected.length || createMutation.isPending}><Send />{createMutation.isPending ? (ar ? "جارٍ الحفظ…" : "Saving…") : (ar ? "إنشاء وإرسال الواجب" : "Create assignment")}</Button>
     </form>
     {msg && <p role="status" className="text-sm">{msg}</p>}
+    <TeacherChallenges />
     <div className="flex items-center justify-between"><h3 className="font-bold">{ar ? "واجباتي ونتائج الطلبة" : "Assignments & student results"}</h3><Button size="icon" variant="ghost" title={ar ? "تحديث النتائج" : "Refresh results"} aria-label="Refresh results" onClick={() => data.refetch()}><RefreshCw /></Button></div>
     {data.error && <p role="alert" className="text-destructive">{data.error.message}</p>}
     {data.data?.assignments.length === 0 && <p className="text-muted-foreground">{ar ? "لا توجد واجبات بعد" : "No assignments yet"}</p>}

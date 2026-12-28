@@ -29,6 +29,13 @@
       "when": 1797581532169,
       "tag": "0003_protect_explanation_records_keep_public_content",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798416658245,
+      "tag": "0004_create_private_class_challenges",
+      "breakpoints": true
     }
   ]
 }

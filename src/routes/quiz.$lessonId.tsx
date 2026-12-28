@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { useI18n } from "@/lib/i18n";
 import { update, uid, useDB, type Attempt } from "@/lib/store";
 import { LearningTools } from "@/components/LearningTools";
@@ -10,6 +11,8 @@ import { pictureGameAllowed } from "@/lib/interactive-learning";
 import { Button } from "@/components/ui/button";
 import { explanationsQuery } from "@/lib/explanations-query";
 import { explanationStage } from "@/lib/explanations";
+import { completeLesson, recordQuizMistakes, starsForScore } from "@/lib/progress";
+import { recordClassLesson } from "@/lib/class-challenges.functions";
 
 export const Route = createFileRoute("/quiz/$lessonId")({
   loader: ({ params, context }) => context.queryClient.ensureQueryData(explanationsQuery(params.lessonId)),
@@ -40,6 +43,8 @@ function Quiz() {
   const [chosen, setChosen] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [answers, setAnswers] = useState<Attempt["answers"]>([]);
+  const recordClass = useServerFn(recordClassLesson);
+  const classProgress = useMutation({ mutationFn: (input: { participant_token: string; lesson_id: string; stars: number }) => recordClass({ data: input }) });
   useEffect(() => {
     if (explanationCards.length) update(d => ({ ...d, lesson_explanations: [...d.lesson_explanations.filter(c => c.lesson_id !== lessonId), ...explanationCards] }));
   }, [explanationCards, lessonId]);
@@ -77,6 +82,8 @@ function Quiz() {
           <div className="font-bold">{t("result")}</div>
           <div className="font-display text-6xl font-extrabold">{score}/{qs.length}</div>
           <div className="text-4xl">{score === qs.length ? "🏆" : score >= qs.length / 2 ? "👏" : "💪"}</div>
+          <div className="mt-2 text-2xl font-extrabold" aria-label={ar ? "النجوم المكتسبة" : "Stars earned"}>{"⭐".repeat(starsForScore(score, qs.length))}</div>
+          <p className="font-bold">{ar ? "كل محاولة تقدّم؛ راجع أخطاءك غدًا ثم بعد أسبوع." : "Every attempt counts; review mistakes tomorrow and next week."}</p>
         </div>
         <div className="space-y-2 text-start">
           {qs.map((q, k) => { const a = answers[k]; return (
@@ -102,7 +109,15 @@ function Quiz() {
     setAnswers(next); setChecked(false); setChosen(null);
     if (next.length === qs.length) {
       const attempt: Attempt = { id: uid(), student_name: name.trim(), grade: lesson.grade, lesson_id: lesson.id, teacher_code: code.trim() || null, answers: next, score: next.filter((a) => a.correct).length, total: qs.length, created_at: new Date().toISOString() };
-      update((d) => ({ ...d, attempts: [...d.attempts, attempt] }));
+      const now = new Date();
+      update((d) => ({
+        ...d,
+        attempts: [...d.attempts, attempt],
+        progress: completeLesson(d.progress, lesson.id, attempt.score, attempt.total, now),
+        review_items: recordQuizMistakes(d.review_items, next, lesson.id, lesson.grade, now),
+      }));
+      const membership = db.class_memberships.find((item) => item.grade === lesson.grade);
+      if (membership) classProgress.mutate({ participant_token: membership.participant_token, lesson_id: lesson.id, stars: starsForScore(attempt.score, attempt.total) });
     } else setI(i + 1);
   };
   return (

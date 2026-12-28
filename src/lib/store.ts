@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { EXPLANATION_SEED, type LessonExplanation } from "./explanations";
+import { EMPTY_PROGRESS, type ClassMembership, type ReviewItem, type StudentProgress } from "./progress";
 
 // Shapes mirror future Supabase tables: lessons, questions, attempts, teachers_revenue.
 export type Lesson = { id: string; grade: 3 | 5 | 8; subject: string; unit: string; title: string };
@@ -13,7 +14,10 @@ export type Attempt = {
 };
 export type Teacher = { code: string; name: string; share_percent: number };
 export type Settings = { mode: "free" | "paid"; monthly_price: number; default_share: number };
-export type DB = { lessons: Lesson[]; questions: Question[]; attempts: Attempt[]; teachers: Teacher[]; settings: Settings; lesson_explanations: LessonExplanation[] };
+export type DB = {
+  lessons: Lesson[]; questions: Question[]; attempts: Attempt[]; teachers: Teacher[]; settings: Settings; lesson_explanations: LessonExplanation[];
+  progress: StudentProgress; review_items: ReviewItem[]; class_memberships: ClassMembership[];
+};
 
 const q = (id: string, lesson_id: string, grade: 3 | 5 | 8, unit: string, skill: string, question: string, options: string[], correct_index: number, explanation_ar: string): Question =>
   ({ id, lesson_id, grade, subject: "English", unit, skill, question, options, correct_index, explanation_ar });
@@ -162,6 +166,9 @@ const seed: DB = {
     q("q10", "g5-u3", 5, "Unit 3 - Food", "Grammar", "How ______ apples are there?", ["much", "many", "any", "little"], 1, "التفاح معدود (جمع) لذلك نستخدم many."),
   ],
   attempts: [],
+  progress: EMPTY_PROGRESS,
+  review_items: [],
+  class_memberships: [],
   teachers: [{ code: "TCH-101", name: "Ms. Huda", share_percent: 25 }],
   settings: { mode: "free", monthly_price: 3, default_share: 25 },
 };

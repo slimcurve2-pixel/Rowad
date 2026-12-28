@@ -14,6 +14,7 @@ import { Route as TeacherRouteImport } from './routes/teacher'
 import { Route as AssignmentTokenRouteImport } from './routes/assignment.$token'
 import { Route as GradeGradeRouteImport } from './routes/grade.$grade'
 import { Route as QuizLessonIdRouteImport } from './routes/quiz.$lessonId'
+import { Route as ReviewGradeRouteImport } from './routes/review.$grade'
 import { Route as SpeakGradeRouteImport } from './routes/speak.$grade'
 import { Route as ApiPublicSpeechRouteImport } from './routes/api/public/speech'
 import { Route as ApiPublicTalkRouteImport } from './routes/api/public/talk'
@@ -43,6 +44,11 @@ const QuizLessonIdRoute = QuizLessonIdRouteImport.update({
   path: '/quiz/$lessonId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewGradeRoute = ReviewGradeRouteImport.update({
+  id: '/review/$grade',
+  path: '/review/$grade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpeakGradeRoute = SpeakGradeRouteImport.update({
   id: '/speak/$grade',
   path: '/speak/$grade',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/review/$grade': typeof ReviewGradeRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
   '/api/public/talk': typeof ApiPublicTalkRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/review/$grade': typeof ReviewGradeRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
   '/api/public/talk': typeof ApiPublicTalkRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/assignment/$token': typeof AssignmentTokenRoute
   '/grade/$grade': typeof GradeGradeRoute
   '/quiz/$lessonId': typeof QuizLessonIdRoute
+  '/review/$grade': typeof ReviewGradeRoute
   '/speak/$grade': typeof SpeakGradeRoute
   '/api/public/speech': typeof ApiPublicSpeechRoute
   '/api/public/talk': typeof ApiPublicTalkRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/assignment/$token'
     | '/grade/$grade'
     | '/quiz/$lessonId'
+    | '/review/$grade'
     | '/speak/$grade'
     | '/api/public/speech'
     | '/api/public/talk'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/assignment/$token'
     | '/grade/$grade'
     | '/quiz/$lessonId'
+    | '/review/$grade'
     | '/speak/$grade'
     | '/api/public/speech'
     | '/api/public/talk'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/assignment/$token'
     | '/grade/$grade'
     | '/quiz/$lessonId'
+    | '/review/$grade'
     | '/speak/$grade'
     | '/api/public/speech'
     | '/api/public/talk'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   AssignmentTokenRoute: typeof AssignmentTokenRoute
   GradeGradeRoute: typeof GradeGradeRoute
   QuizLessonIdRoute: typeof QuizLessonIdRoute
+  ReviewGradeRoute: typeof ReviewGradeRoute
   SpeakGradeRoute: typeof SpeakGradeRoute
   ApiPublicSpeechRoute: typeof ApiPublicSpeechRoute
   ApiPublicTalkRoute: typeof ApiPublicTalkRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizLessonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review/$grade': {
+      id: '/review/$grade'
+      path: '/review/$grade'
+      fullPath: '/review/$grade'
+      preLoaderRoute: typeof ReviewGradeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/speak/$grade': {
       id: '/speak/$grade'
       path: '/speak/$grade'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssignmentTokenRoute: AssignmentTokenRoute,
   GradeGradeRoute: GradeGradeRoute,
   QuizLessonIdRoute: QuizLessonIdRoute,
+  ReviewGradeRoute: ReviewGradeRoute,
   SpeakGradeRoute: SpeakGradeRoute,
   ApiPublicSpeechRoute: ApiPublicSpeechRoute,
   ApiPublicTalkRoute: ApiPublicTalkRoute,

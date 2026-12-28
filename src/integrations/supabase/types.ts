@@ -93,6 +93,103 @@ export type Database = {
         }
         Relationships: []
       }
+      class_challenges: {
+        Row: {
+          active: boolean
+          created_at: string
+          grade: number
+          id: string
+          join_code: string
+          owner_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          grade: number
+          id?: string
+          join_code?: string
+          owner_id: string
+          title: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          grade?: number
+          id?: string
+          join_code?: string
+          owner_id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      class_participants: {
+        Row: {
+          alias: string
+          challenge_id: string
+          created_at: string
+          id: string
+          participant_token: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias: string
+          challenge_id: string
+          created_at?: string
+          id?: string
+          participant_token?: string
+        }
+        Update: {
+          alias?: string
+          challenge_id?: string
+          created_at?: string
+          id?: string
+          participant_token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_participants_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "class_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_weekly_stars: {
+        Row: {
+          lesson_id: string
+          participant_id: string
+          stars: number
+          updated_at: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          lesson_id: string
+          participant_id: string
+          stars: number
+          updated_at?: string
+          week_start: string
+        }
+        Update: {
+          lesson_id?: string
+          participant_id?: string
+          stars?: number
+          updated_at?: string
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_weekly_stars_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "class_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_explanations: {
         Row: {
           arabic_text: string
@@ -148,6 +245,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      join_class_challenge: {
+        Args: { p_alias: string; p_join_code: string }
+        Returns: Json
+      }
+      read_class_challenge: {
+        Args: { p_participant_token: string }
+        Returns: Json
+      }
       read_lesson_explanation_cards: {
         Args: { p_lesson_id: string }
         Returns: {
@@ -157,6 +262,14 @@ export type Database = {
           id: string
           lesson_id: string
         }[]
+      }
+      record_class_lesson: {
+        Args: {
+          p_lesson_id: string
+          p_participant_token: string
+          p_stars: number
+        }
+        Returns: Json
       }
     }
     Enums: {

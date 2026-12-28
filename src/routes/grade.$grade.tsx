@@ -5,6 +5,10 @@ import { gradeInfo } from "@/lib/grades";
 import { DIALOGUES } from "@/lib/dialogues";
 import { PictureGame } from "@/components/PictureGame";
 import { pictureGameAllowed } from "@/lib/interactive-learning";
+import { ProgressHub } from "@/components/ProgressHub";
+import { ClassChallenge } from "@/components/ClassChallenge";
+import { WordFlashcards } from "@/components/WordFlashcards";
+import { ParentReport } from "@/components/ParentReport";
 
 const UPCOMING_UNITS: Record<number, string[]> = {
   8: ["Unit 2 - Stay Healthy", "Unit 3 - Amazing Places", "Unit 4 - School Time", "Unit 5 - Animals and Nature", "Unit 6 - The Universe", "Unit 7 - Sport and Health", "Unit 8 - Looking Back"],
@@ -36,7 +40,10 @@ function GradePage() {
       <Link to="/" className="text-sm font-bold text-primary">← {t("back")}</Link>
       <h1 className="font-display text-3xl font-extrabold">{t("grade")} {info ? (ar ? info.ar : info.en) : grade}</h1>
       <p className="text-xl font-bold text-primary">{t("subject")}</p>
+      <ProgressHub grade={Number(grade)} />
       {pictureGameAllowed(Number(grade)) && <PictureGame />}
+      <ClassChallenge grade={Number(grade)} />
+      <WordFlashcards grade={Number(grade)} />
       {!lessons.length && <div className="rounded-2xl border-2 border-dashed border-border p-6 text-center text-lg font-bold text-muted-foreground">{ar ? "دروس هذا الصف قريباً ⏳" : "Lessons for this grade are coming soon ⏳"}</div>}
       {hasTalk && <Link to="/speak/$grade" params={{ grade }} className="block rounded-2xl bg-secondary p-4 text-center text-lg font-extrabold text-secondary-foreground">🎤 {ar ? "ركن المحادثة" : "Speaking corner"}</Link>}
       {units.map((u) => (
@@ -47,7 +54,7 @@ function GradePage() {
             return (
               <Link key={l.id} to="/quiz/$lessonId" params={{ lessonId: l.id }}
                 className="flex items-center justify-between rounded-2xl border-2 border-border bg-card p-4 shadow-sm active:scale-[.99]">
-                <div className="min-w-0"><div dir="ltr" className="font-bold">{l.title}</div><div className="text-sm text-muted-foreground">{ar?"شرح قصصي مفصل • ترجمة • قواعد ومعاني الكلمات":"Detailed story • translation • grammar and vocabulary"}</div><div className="text-sm text-muted-foreground">{n} {t("questions")}</div></div>
+                <div className="min-w-0"><div dir="ltr" className="font-bold">{l.title}</div><div className="text-sm text-muted-foreground">{ar?"شرح قصصي مفصل • ترجمة • قواعد ومعاني الكلمات":"Detailed story • translation • grammar and vocabulary"}</div><div className="text-sm text-muted-foreground">{n} {t("questions")}</div><div className="text-sm font-bold text-primary">{"⭐".repeat(db.progress.lessons[l.id]?.stars ?? 0) || (ar ? "لم يبدأ بعد" : "Not started")}</div></div>
                 <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground">{t("start")}</span>
               </Link>
             );
@@ -60,6 +67,7 @@ function GradePage() {
           <span className="text-sm font-bold text-muted-foreground">{ar ? "قريباً" : "Coming soon"}</span>
         </div>
       ))}
+      <ParentReport grade={Number(grade)} />
     </div>
   );
 }
